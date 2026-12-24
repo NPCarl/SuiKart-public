@@ -1,0 +1,976 @@
+/* SuiKart track selector.
+   The screen is a column that must fit the panel without scrolling: every row keeps its natural size
+   except the 3D outline (#track-art), which gives up height first when the window is short. */
+#menu #panel[data-screen='track'] {
+  display: flex !important;
+  flex-direction: column;
+  width: min(96vw, 930px);
+  max-width: 100%;
+  height: auto;
+  max-height: 100%;
+  overflow-x: hidden;
+  overflow-y: auto;
+  padding: clamp(9px, 1.5vw, 22px) clamp(9px, 2vw, 22px) 16px;
+}
+#menu #track-screen {
+  display: flex;
+  flex-direction: column;
+  flex: 0 1 auto;
+  min-height: 0;
+  position: relative;
+  z-index: 1;
+  min-width: 0;
+  width: 100%;
+  margin: 0 auto;
+  text-align: center;
+}
+#menu #track-screen > * {
+  flex: none;
+}
+#menu #track-screen[hidden] {
+  display: none !important;
+}
+#menu #track-screen .track-brand {
+  display: block;
+  width: min(88%, 645px, 50vh);
+  aspect-ratio: 1330 / 356;
+  height: auto;
+  margin: -7px auto 1px;
+  filter: drop-shadow(0 0 9px #007dff66);
+}
+#menu #track-screen .track-brand picture,
+#menu #track-screen .track-brand img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+#menu #track-screen h2#track-heading {
+  display: block;
+  height: clamp(34px, min(6vw, 6.5vh), 65px);
+  width: min(52%, 355px);
+  margin: 0 auto 6px;
+  padding: 0;
+  font-size: 0;
+  line-height: 0;
+  overflow: hidden;
+  color: transparent;
+  text-shadow: none;
+  background: url('/ui/track-select-water-title.webp') center / contain no-repeat;
+}
+#menu #track-screen > #track-stage {
+  display: flex;
+  flex: 0 1 auto;
+  min-height: 0;
+  align-items: stretch;
+  justify-content: center;
+  gap: clamp(2px, 0.9vw, 11px);
+  width: 100%;
+  margin: 0 auto;
+  min-width: 0;
+}
+#menu #track-stage > button.track-arrow {
+  display: block;
+  flex: 0 0 clamp(48px, 9%, 82px);
+  width: clamp(48px, 9%, 82px);
+  height: clamp(48px, 9vw, 82px);
+  min-width: 0;
+  min-height: 0;
+  align-self: center;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent url('/ui/track-arrow-prev-gold.webp') center/contain no-repeat;
+  box-shadow: none;
+  color: transparent;
+  font-size: 0;
+  line-height: 0;
+  transition:
+    transform 0.14s ease,
+    filter 0.14s ease;
+}
+#menu #track-stage > button#track-next {
+  background-image: url('/ui/track-arrow-next-gold.webp');
+}
+#menu #track-stage > button.track-arrow:hover {
+  filter: brightness(1.13) drop-shadow(0 0 6px #ffc72b8e);
+  transform: scale(1.05);
+}
+#menu #track-stage > button.track-arrow:active {
+  transform: scale(0.96);
+}
+#menu #track-stage > button.track-arrow:focus-visible,
+#menu #track-continue:focus-visible {
+  outline: 3px solid #cbfaff;
+  outline-offset: 3px;
+}
+#menu #track-card {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  width: 100%;
+  border: 2px solid #0dd4ff;
+  border-radius: 19px;
+  padding: clamp(5px, 0.8vw, 9px) clamp(5px, 0.8vw, 9px) 10px;
+  background: linear-gradient(180deg, #041529, #000915);
+  box-shadow:
+    0 0 0 3px #073554,
+    0 0 16px #00baff7b,
+    inset 0 0 18px #008dfe42;
+  overflow: hidden;
+}
+#menu #track-art {
+  display: block;
+  position: relative;
+  overflow: hidden;
+  flex: 0 1 auto;
+  height: clamp(150px, 30vh, 330px);
+  width: 100%;
+  min-height: 84px;
+  border: 1px solid #236eae;
+  border-radius: 12px;
+  background: radial-gradient(ellipse at 50% 60%, #063049, #010914 75%);
+}
+#menu #track-outline {
+  display: block;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  cursor: grab;
+}
+#menu #track-outline:active {
+  cursor: grabbing;
+}
+#menu #track-outline:focus-visible {
+  outline: 2px solid #a8f4ff;
+  outline-offset: -4px;
+}
+#menu #track-outline[hidden],
+#menu #track-outline-controls[hidden] {
+  display: none !important;
+}
+#menu #track-outline-controls {
+  position: absolute;
+  bottom: 6px;
+  left: 10px;
+  right: 8px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  pointer-events: none;
+  color: #75cbe3;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+#menu #track-rotation {
+  pointer-events: auto;
+  min-height: 26px;
+  margin: 0;
+  padding: 4px 8px;
+  border: 1px solid #237a99;
+  border-radius: 6px;
+  background: #021326dc;
+  color: #a8f4ff;
+  font-size: 9px;
+  letter-spacing: 0.06em;
+  box-shadow: none;
+}
+#menu #track-rotation:focus-visible {
+  outline: 2px solid #a8f4ff;
+  outline-offset: 2px;
+}
+#menu #track-art::after {
+  content: none;
+  display: none;
+}
+#menu #track-card.is-locked #track-art {
+  border-color: #28678e;
+  box-shadow: inset 0 0 36px #000a;
+}
+#menu #track-locked-visual {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 18px;
+  color: #c6efff;
+  font-weight: 900;
+  letter-spacing: 0.13em;
+  font-size: clamp(13px, 2vw, 21px);
+  text-shadow:
+    0 2px 6px #000e,
+    0 0 15px #00cfff77;
+}
+#menu #track-locked-visual[hidden] {
+  display: none !important;
+}
+#menu .track-padlock {
+  display: block;
+  position: relative;
+  width: 53px;
+  height: 42px;
+  margin-top: 15px;
+  background: linear-gradient(#74f3ff, #079ce2);
+  border: 3px solid #d6fbff;
+  border-radius: 9px;
+  box-shadow: 0 0 20px #0de4ff99;
+}
+#menu .track-padlock::before {
+  content: '';
+  position: absolute;
+  bottom: 31px;
+  left: 9px;
+  width: 27px;
+  height: 29px;
+  border: 6px solid #79e8ff;
+  border-bottom: none;
+  border-radius: 21px 21px 0 0;
+}
+#menu #track-meta {
+  flex: none;
+  position: relative;
+  z-index: 1;
+  padding: 7px 7px 2px;
+}
+#menu #track-name {
+  display: block;
+  margin: 0 auto;
+  font-size: clamp(21px, 3.2vw, 32px);
+  font-style: italic;
+  font-weight: 1000;
+  letter-spacing: 0.02em;
+  color: #e7f9ff;
+  text-shadow:
+    0 2px 0 #0764af,
+    0 0 10px #04bdffb8;
+}
+#menu #track-description {
+  margin: 4px 0 5px;
+  color: #cdefff;
+  font-size: clamp(12px, 1.6vw, 16px);
+  line-height: 1.24;
+}
+#menu #track-state {
+  display: block;
+  font-size: clamp(10px, 1.3vw, 12px);
+  font-weight: 900;
+  letter-spacing: 0.17em;
+  color: #47e3ff;
+}
+#menu #track-card.is-locked #track-state {
+  color: #ffd23f;
+  text-shadow:
+    0 1px 0 #000a,
+    0 0 8px #ffb90055;
+}
+#menu #track-dots {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(9px, 1.8vw, 16px);
+  margin: clamp(6px, 1.2vh, 11px) auto clamp(4px, 0.8vh, 6px);
+}
+#menu #track-dots button {
+  display: block;
+  padding: 0;
+  width: clamp(12px, 1.6vw, 16px);
+  height: clamp(12px, 1.6vw, 16px);
+  min-width: 0;
+  min-height: 0;
+  border: 1px solid #137db2;
+  border-radius: 50%;
+  background: linear-gradient(#0a426c, #08203a);
+  box-shadow: inset 0 1px 3px #71dfff23;
+  cursor: pointer;
+}
+#menu #track-dots button.active {
+  border-color: #9df9ff;
+  background: #00ddff;
+  box-shadow: 0 0 12px #00cfff;
+}
+#menu #track-dots button.locked:not(.active) {
+  opacity: 0.65;
+}
+#menu #track-dots button:focus-visible {
+  outline: 2px solid white;
+  outline-offset: 4px;
+}
+#menu #track-footer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: clamp(8px, 1.5vw, 17px);
+  width: min(100%, 800px);
+  margin: 0 auto;
+}
+#menu #track-back {
+  flex: 0 0 auto;
+  margin: 0;
+  padding: 11px 15px;
+  font-size: clamp(11px, 1.6vw, 14px);
+  white-space: nowrap;
+  border-radius: 10px;
+}
+#menu #track-continue.gold-action {
+  display: block;
+  flex: 0 1 auto;
+  min-width: 0;
+  width: min(100%, 630px);
+  max-width: 56vh;
+  height: auto;
+  min-height: 0;
+  max-height: none;
+  aspect-ratio: 1000/222;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent url('/ui/track-continue-gold.webp') center center/100% 100% no-repeat;
+  box-shadow: none;
+  color: transparent;
+  font-size: 0;
+  line-height: 0;
+  text-shadow: none;
+  transition:
+    filter 0.15s,
+    transform 0.15s;
+}
+#menu #track-continue:hover:not(:disabled) {
+  filter: brightness(1.1);
+  transform: translateY(-2px);
+}
+#menu #track-continue:disabled {
+  opacity: 0.48;
+  filter: grayscale(0.65);
+  cursor: not-allowed;
+}
+@media (orientation: portrait) and (max-width: 650px) {
+  #menu #panel[data-screen='track'] {
+    width: min(97vw, 590px);
+    padding: 8px 8px 12px;
+  }
+  #menu #track-screen .track-brand {
+    width: 96%;
+    margin: 0 auto;
+  }
+  #menu #track-screen h2#track-heading {
+    width: min(65%, 305px);
+    height: clamp(34px, 10vw, 50px);
+    margin: 0 auto 7px;
+  }
+  #menu #track-stage > button.track-arrow {
+    flex-basis: 42px;
+    width: 42px;
+    height: 48px;
+  }
+  #menu #track-art {
+    height: clamp(170px, 28vh, 270px);
+  }
+  #menu #track-card {
+    padding: 5px 5px 9px;
+    border-radius: 12px;
+  }
+  #menu #track-name {
+    font-size: clamp(18px, 5vw, 25px);
+  }
+  #menu #track-description {
+    font-size: 11px;
+  }
+  #menu #track-back {
+    padding: 9px 10px;
+    font-size: 11px;
+  }
+}
+@media (orientation: landscape) and (max-height: 600px) {
+  #menu #panel[data-screen='track'] {
+    width: 100%;
+    max-width: 100%;
+    height: 100% !important;
+    max-height: 100%;
+    padding: 3px 10px 7px;
+    overflow-y: auto;
+  }
+  #menu #track-screen .track-brand {
+    width: min(48%, 400px);
+    height: clamp(46px, 14vh, 83px);
+    aspect-ratio: auto;
+    margin: -3px auto 0;
+  }
+  #menu #track-screen h2#track-heading {
+    width: min(37%, 265px);
+    height: clamp(25px, 6.8vh, 39px);
+    margin: 0 auto 5px;
+  }
+  #menu #track-art {
+    height: clamp(108px, 31vh, 220px);
+  }
+  #menu #track-meta {
+    padding: 2px 5px 0;
+  }
+  #menu #track-name {
+    font-size: clamp(17px, 4vh, 25px);
+  }
+  #menu #track-description {
+    font-size: clamp(10px, 2.6vh, 13px);
+    margin: 0 0 2px;
+  }
+  #menu #track-state {
+    font-size: 10px;
+  }
+  #menu #track-card {
+    padding: 3px 3px 5px;
+    border-radius: 10px;
+  }
+  #menu #track-stage > button.track-arrow {
+    flex-basis: clamp(42px, 8vh, 63px);
+    height: clamp(42px, 8vh, 63px);
+  }
+  #menu #track-dots {
+    margin: 4px auto 3px;
+    gap: 10px;
+  }
+  #menu #track-dots button {
+    width: 11px;
+    height: 11px;
+  }
+  #menu #track-footer {
+    width: min(86%, 580px);
+  }
+  #menu #track-back {
+    padding: 6px 10px;
+  }
+  #menu #track-continue.gold-action {
+    max-width: min(430px, 80vh);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #menu #track-stage > button.track-arrow,
+  #menu #track-continue.gold-action {
+    transition: none;
+  }
+}
+
+#menu #panel[data-screen='mode'] {
+  display: block !important;
+  width: min(96vw, 930px);
+  max-width: 100%;
+  height: auto;
+  max-height: 100%;
+  overflow-x: hidden;
+  overflow-y: auto;
+  padding: clamp(9px, 1.5vw, 22px) clamp(9px, 2vw, 22px) 16px;
+}
+#menu #mode-screen {
+  display: block;
+  position: relative;
+  z-index: 1;
+  min-width: 0;
+  width: 100%;
+  margin: 0 auto;
+  text-align: center;
+}
+#menu #mode-screen[hidden] {
+  display: none !important;
+}
+#menu #mode-screen .track-brand {
+  display: block;
+  width: min(88%, 645px);
+  aspect-ratio: 1330 / 356;
+  height: auto;
+  margin: -7px auto 1px;
+  filter: drop-shadow(0 0 9px #007dff66);
+}
+#menu #mode-screen .track-brand picture,
+#menu #mode-screen .track-brand img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+#menu #mode-screen h2#mode-heading {
+  margin: 2px 0 14px;
+  font-size: clamp(17px, 2.5vw, 29px);
+  letter-spacing: 0.04em;
+}
+#menu #mode-cards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(10px, 2vw, 20px);
+  width: min(100%, 800px);
+  margin: 0 auto;
+}
+#menu #mode-cards .mode-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  height: auto;
+  min-height: 0;
+  margin: 0;
+  padding: clamp(16px, 2.6vw, 28px) clamp(12px, 2vw, 22px);
+  cursor: pointer;
+  text-align: center;
+  color: #d7efff;
+  font: inherit;
+  border: 2px solid #38dfff;
+  border-radius: 18px;
+  background: radial-gradient(ellipse at 50% 0%, #0b5d86, #021324 72%);
+  box-shadow:
+    0 0 20px #00cfff55,
+    inset 0 0 15px #00bfff33;
+  text-shadow: none;
+  transition:
+    transform 0.15s,
+    filter 0.15s,
+    border-color 0.15s;
+}
+#menu #mode-cards .mode-card:hover,
+#menu #mode-cards .mode-card:focus-visible {
+  border-color: #ffdc62;
+  filter: brightness(1.12);
+  transform: translateY(-2px);
+}
+#menu #mode-cards .mode-card:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+#menu .mode-card .mode-icon {
+  display: block;
+  flex: none;
+  width: auto;
+  height: clamp(58px, 8.2vw, 100px);
+  filter: drop-shadow(0 0 10px #19c8ff8c) drop-shadow(0 3px 3px #000a);
+  user-select: none;
+  -webkit-user-select: none;
+  pointer-events: none;
+}
+#menu .mode-card strong {
+  font-size: clamp(19px, 2.9vw, 30px);
+  font-style: italic;
+  font-weight: 900;
+  color: #fff;
+  letter-spacing: 0.03em;
+  text-shadow: 0 0 12px #04cfff;
+}
+#menu .mode-card .mode-text {
+  font-size: clamp(12px, 1.5vw, 15px);
+  font-weight: 500;
+  line-height: 1.4;
+  color: #c6eaff;
+}
+#menu .mode-card em {
+  margin-top: auto;
+  padding-top: 6px;
+  font-style: normal;
+  font-size: clamp(10px, 1.2vw, 12px);
+  font-weight: 900;
+  letter-spacing: 0.14em;
+  color: #47e3ff;
+}
+#menu #mode-cards .mode-card.is-closed {
+  border-color: #28678e;
+  filter: saturate(0.45);
+  box-shadow: inset 0 0 22px #0008;
+}
+#menu .mode-card.is-closed em {
+  color: #a6b6cd;
+}
+#menu .mode-card em.is-live {
+  color: #8dffc0;
+  text-shadow: 0 0 10px #2be88a66;
+}
+#menu .mode-card em .live-dot {
+  display: inline-block;
+  width: 0.66em;
+  height: 0.66em;
+  margin-right: 0.65em;
+  border-radius: 50%;
+  background: #5cf0a0;
+  box-shadow: 0 0 8px #5cf0a0;
+  vertical-align: 0.04em;
+  animation: mode-live 2s ease-in-out infinite;
+}
+@keyframes mode-live {
+  50% {
+    opacity: 0.4;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #menu .mode-card em .live-dot {
+    animation: none;
+  }
+}
+#menu #mode-footer {
+  display: flex;
+  justify-content: center;
+  margin: 14px auto 0;
+}
+#menu #mode-back {
+  margin: 0;
+  padding: 11px 15px;
+  font-size: clamp(11px, 1.6vw, 14px);
+  white-space: nowrap;
+  border-radius: 10px;
+}
+@media (max-width: 560px) {
+  #menu #panel[data-screen='mode'] {
+    width: min(97vw, 590px);
+    padding: 8px 8px 12px;
+  }
+  #menu #mode-cards {
+    grid-template-columns: 1fr;
+  }
+  #menu #mode-cards .mode-card {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 4px 10px;
+    padding: 14px 12px;
+  }
+  #menu .mode-card .mode-text,
+  #menu .mode-card em {
+    flex: 1 1 100%;
+  }
+  #menu #mode-cards .mode-card {
+    align-items: center;
+  }
+  #menu .mode-card .mode-icon {
+    height: 40px;
+  }
+}
+@media (orientation: landscape) and (max-height: 560px) {
+  #menu #mode-screen .track-brand {
+    width: min(52%, 380px);
+  }
+  #menu #mode-screen h2#mode-heading {
+    margin: 0 0 6px;
+  }
+  #menu #mode-cards .mode-card {
+    padding: 10px 12px;
+    gap: 4px;
+  }
+  #menu .mode-card .mode-icon {
+    height: 38px;
+  }
+  #menu #mode-footer {
+    margin-top: 8px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #menu #mode-cards .mode-card {
+    transition: none;
+  }
+}
+
+/* Online, the kart screen leads to create or join: the items choice belongs to offline races (online,
+   whoever creates the game sets items), and the gold button reads CONTINUE. */
+#menu #panel[data-mode='online'] #items-group {
+  display: none;
+}
+#menu #start.primary[data-race-mode='online'] {
+  background-image: url('/ui/track-continue-gold.webp');
+  color: transparent;
+  font-size: 0;
+  line-height: 0;
+  text-shadow: none;
+}
+#menu #start.primary[data-race-mode='online']::after {
+  content: none;
+  display: none;
+}
+#menu #car-screen #start.primary[data-race-mode='online'] {
+  aspect-ratio: 1000 / 222 !important;
+  width: min(86%, 430px);
+}
+/* Phones held sideways: the button sits in the footer's middle column, which takes its size from the button, so a
+   percentage width came out as 0 and CONTINUE vanished (found 2026-11-26 in an 852×393 review shot). A real width. */
+@media (orientation: landscape) and (max-width: 1100px) and (max-height: 560px) {
+  #menu #car-screen #start.primary[data-race-mode='online'] {
+    width: clamp(150px, 24vw, 230px);
+    height: auto;
+    min-height: 0;
+  }
+}
+
+#menu #leverage-bar {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  margin: 0 auto 8px;
+}
+#menu #leverage-label {
+  font-size: clamp(10px, 1.2vw, 12px);
+  font-weight: 900;
+  letter-spacing: 0.24em;
+  color: #9fdcf2;
+}
+#menu #leverage-row,
+#menu #leverage-picker {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: clamp(5px, 1vw, 10px);
+}
+#menu #leverage-row .leverage-pill {
+  min-width: clamp(58px, 8vw, 82px);
+  min-height: 36px;
+  padding: 6px 12px;
+  margin: 0;
+  border: 2px solid #1d6f99;
+  border-radius: 999px;
+  background: linear-gradient(#0d4467, #08243c);
+  color: #cfefff;
+  font:
+    italic 1000 clamp(15px, 2vw, 20px)/1 system-ui,
+    Arial,
+    sans-serif;
+  letter-spacing: 0.02em;
+  box-shadow:
+    inset 0 1px 0 #ffffff22,
+    0 2px 0 #03121f;
+  cursor: pointer;
+  transition:
+    transform 0.12s ease,
+    box-shadow 0.12s ease,
+    background 0.12s ease;
+}
+#menu #leverage-row .leverage-pill:hover:not(:disabled) {
+  transform: translateY(-1px);
+}
+#menu #leverage-row .leverage-pill.on {
+  color: #031522;
+  transform: translateY(-1px);
+}
+#menu #leverage-picker .lev-5x.on {
+  background: linear-gradient(#9ff7c9, #2fc58a);
+  border-color: #c9ffe4;
+  box-shadow: 0 0 14px #2fe39b88;
+}
+#menu #leverage-picker .lev-20x.on {
+  background: linear-gradient(#a6f3ff, #18bde9);
+  border-color: #d8fbff;
+  box-shadow: 0 0 14px #19d2ff88;
+}
+#menu #leverage-picker .lev-50x.on {
+  background: linear-gradient(#ffd79a, #ff8a1f);
+  border-color: #ffe9c8;
+  box-shadow: 0 0 14px #ff9a2f88;
+}
+#menu #leverage-picker .lev-100x.on {
+  background: linear-gradient(#ff9a9a, #e3203a);
+  border-color: #ffd0d0;
+  color: #fff;
+  box-shadow: 0 0 18px #ff2b4a;
+  animation: lev-margin 1.1s ease-in-out infinite;
+}
+/* Locked: dimmed and dashed, but still pressable. Pressing it opens the progress card, which says what opens it. */
+#menu #leverage-row .leverage-pill.locked {
+  opacity: 0.5;
+  cursor: help;
+  border-style: dashed;
+}
+#menu #leverage-row .leverage-pill:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+#menu #leverage-tagline {
+  margin: 0;
+  min-height: 1.2em;
+  font-size: clamp(11px, 1.3vw, 13px);
+  font-style: italic;
+  color: #9fdcf2;
+}
+@keyframes lev-margin {
+  50% {
+    box-shadow: 0 0 6px #ff2b4a66;
+  }
+}
+#menu #track-pips {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  margin: 5px 0 0;
+}
+#menu #track-pips .lev-pip {
+  min-width: 34px;
+  padding: 2px 6px;
+  border-radius: 999px;
+  border: 1px solid #2b5f7d;
+  font:
+    900 10px/1.4 system-ui,
+    Arial,
+    sans-serif;
+  letter-spacing: 0.06em;
+  color: #6f93a8;
+  background: #081c2d;
+}
+#menu #track-pips .lev-pip.won {
+  color: #031522;
+  border-color: transparent;
+}
+#menu #track-pips .lev-pip.won.lev-5x {
+  background: #3fe0a0;
+}
+#menu #track-pips .lev-pip.won.lev-20x {
+  background: #2fd0f5;
+}
+#menu #track-pips .lev-pip.won.lev-50x {
+  background: #ff9f3d;
+}
+#menu #track-pips .lev-pip.won.lev-100x {
+  background: #ff4560;
+  color: #fff;
+}
+#menu #track-pips .lev-pip.won.lev-pump {
+  background: #ffdc62;
+}
+/* PROGRESS: opens the card with every track and class (ui/progressPanel.ts). */
+#menu #track-pips .lev-progress {
+  width: auto;
+  min-height: 0;
+  margin: 0 0 0 4px;
+  padding: 2px 9px;
+  border-radius: 999px;
+  border: 1px solid #63d8ff;
+  background: #0d4467;
+  color: #d8fbff;
+  font:
+    900 10px/1.4 system-ui,
+    Arial,
+    sans-serif;
+  letter-spacing: 0.1em;
+  cursor: pointer;
+}
+#menu #track-pips .lev-progress:hover,
+#menu #track-pips .lev-progress:focus-visible {
+  background: #18bde9;
+  color: #031522;
+}
+@media (orientation: landscape) and (max-height: 560px) {
+  #menu #leverage-bar {
+    position: absolute;
+    top: calc(clamp(46px, 14vh, 83px) - 3px);
+    left: 6px;
+    margin: 0;
+    flex-direction: row;
+    gap: 6px;
+    z-index: 3;
+  }
+  /* Title height (clamp(25px, 6.8vh, 39px)) + this = a 32 px pill + 9 px clear of the card. */
+  #menu #track-screen h2#track-heading {
+    margin-bottom: max(5px, calc(41px - clamp(25px, 6.8vh, 39px)));
+  }
+  #menu #leverage-label,
+  #menu #leverage-tagline {
+    display: none;
+  }
+  #menu #leverage-picker {
+    gap: 5px;
+  }
+  #menu #leverage-row .leverage-pill {
+    min-width: 52px;
+    min-height: 32px;
+    padding: 4px 9px;
+    font-size: 16px;
+  }
+}
+/* A phone drawn sideways in a wallet browser is squarer (about 712 x 412): the speed classes reach the middle of
+   the heading row, so the SELECT TRACK title moves to the right instead of hiding behind them. Up to 960 px wide
+   since Pump joined the row: five pills reach under a centred title on 852 and 932 px phones too. */
+@media (orientation: landscape) and (max-width: 960px) and (max-height: 560px) {
+  #menu #track-screen h2#track-heading {
+    margin-left: auto;
+    margin-right: 4px;
+    width: min(34%, 240px);
+  }
+}
+/* Phones held upright: six pills now (five classes and CUPS), a little narrower so they share one row. */
+@media (orientation: portrait) and (max-width: 650px) {
+  #menu #leverage-row,
+  #menu #leverage-picker {
+    gap: 5px;
+  }
+  #menu #leverage-row .leverage-pill {
+    min-width: 48px;
+    padding: 6px 8px;
+    font-size: 15px;
+  }
+}
+#menu #leverage-row .leverage-pill.lev-cups {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  margin-left: clamp(4px, 1vw, 10px);
+  overflow: hidden;
+  border-color: #fff1b8;
+  background: linear-gradient(#fff2a8 0%, #ffd23f 45%, #e79a12 100%);
+  color: #3a1d00;
+  text-shadow: 0 1px 0 #fff6c4;
+  box-shadow:
+    inset 0 1px 0 #ffffffaa,
+    inset 0 -2px 0 #b8680a,
+    0 2px 0 #5a3000,
+    0 0 12px #ffc83d66;
+}
+#menu #leverage-row .lev-cups svg {
+  flex: none;
+  width: 1.05em;
+  height: 1.05em;
+  fill: currentColor;
+}
+/* The shine: a soft white band that sweeps across every few seconds. */
+#menu #leverage-row .lev-cups::after {
+  content: '';
+  position: absolute;
+  inset: -2px auto -2px -60%;
+  width: 45%;
+  background: linear-gradient(100deg, #fff0 0%, #ffffffb0 50%, #fff0 100%);
+  transform: skewX(-20deg);
+  pointer-events: none;
+  animation: cups-shine 3.6s ease-in-out infinite;
+}
+@keyframes cups-shine {
+  0%,
+  60% {
+    left: -60%;
+  }
+  100% {
+    left: 130%;
+  }
+}
+#menu #leverage-row .leverage-pill.lev-cups:hover,
+#menu #leverage-row .leverage-pill.lev-cups:focus-visible {
+  transform: translateY(-2px);
+  box-shadow:
+    inset 0 1px 0 #ffffffcc,
+    inset 0 -2px 0 #b8680a,
+    0 3px 0 #5a3000,
+    0 0 20px #ffd24fcc;
+}
+@media (prefers-reduced-motion: reduce) {
+  #menu #leverage-row .lev-cups::after {
+    animation: none;
+    display: none;
+  }
+}
+/* Phones held upright: no extra gap before CUPS, so all six pills keep to one row. */
+@media (orientation: portrait) and (max-width: 650px) {
+  #menu #leverage-row .leverage-pill.lev-cups {
+    margin-left: 0;
+    gap: 3px;
+  }
+}

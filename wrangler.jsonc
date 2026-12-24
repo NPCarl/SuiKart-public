@@ -1,0 +1,20 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "suikart",
+  "compatibility_date": "2026-10-01",
+  "compatibility_flags": ["nodejs_compat"],
+  //  the site is static files (dist/, via the ASSETS binding), served by a small Worker
+  // (worker/index.ts) that also answers GET /nft-pic, the NFT picture proxy the driver's helmet needs.
+  // Online races run on race-worker/; there is no sign-in gate and no database. Profiles live in each browser.
+  "main": "worker/index.ts",
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": true,
+  },
+  // suikart.tapdrop.link (tapdrop.link is on this account). The workers.dev address redirects there.
+  "routes": [{ "pattern": "suikart.tapdrop.link", "custom_domain": true }],
+  "workers_dev": true,
+  "observability": { "enabled": true },
+}

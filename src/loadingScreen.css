@@ -1,0 +1,227 @@
+/* Loading card between Track select → Kart select and Kart select → race start.
+   Every moving part animates `transform` only, so it keeps moving while the main thread builds a track. */
+#loading-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  display: grid;
+  place-items: center;
+  padding: max(16px, env(safe-area-inset-top)) 16px max(16px, env(safe-area-inset-bottom));
+  background: #01050d;
+  color: #e5f9ff;
+  font-family: system-ui, Arial, sans-serif;
+  text-align: center;
+  opacity: 1;
+  transition: opacity 0.34s ease;
+  overflow: hidden;
+}
+#loading-screen[hidden] {
+  display: none !important;
+}
+#loading-screen.ls-out {
+  opacity: 0;
+  pointer-events: none;
+}
+#loading-screen .ls-backdrop {
+  position: absolute;
+  inset: -4%;
+  background-color: #041327;
+  background-size: cover;
+  background-position: center;
+  filter: blur(3px) saturate(1.1) brightness(0.62);
+  transform: scale(1.04);
+  animation: ls-drift 9s ease-in-out infinite alternate;
+}
+#loading-screen .ls-vignette {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 50% 45%, #01050d00 0%, #01050d8c 62%, #01050df2 100%),
+    linear-gradient(180deg, #01050d66, #01050d00 30%, #01050d00 70%, #01050dcc);
+}
+#loading-screen .ls-card {
+  position: relative;
+  width: min(100%, 620px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+#loading-screen .ls-logo {
+  display: block;
+  width: min(70%, 360px);
+  height: auto;
+  margin: 0 0 clamp(10px, 3vh, 28px);
+  filter: drop-shadow(0 0 10px #007dff66);
+  user-select: none;
+  -webkit-user-select: none;
+}
+#loading-screen .ls-label {
+  font-size: clamp(11px, 1.4vw, 13px);
+  font-weight: 900;
+  letter-spacing: 0.32em;
+  color: #47e3ff;
+  text-shadow: 0 0 10px #00cfff88;
+  padding-left: 0.32em; /* balance the trailing letter-spacing */
+}
+#loading-screen .ls-title {
+  margin: 6px 0 clamp(14px, 3.5vh, 30px);
+  font-size: clamp(26px, 5vw, 46px);
+  line-height: 1.05;
+  font-style: italic;
+  font-weight: 1000;
+  letter-spacing: 0.02em;
+  color: #e7f9ff;
+  text-shadow:
+    0 3px 0 #0764af,
+    0 0 16px #04bdffb8;
+  overflow-wrap: anywhere;
+}
+/* A spinning tire: dark rubber ring, cyan rim, gold hub. */
+#loading-screen .ls-wheel {
+  position: relative;
+  width: clamp(54px, 9vh, 72px);
+  aspect-ratio: 1;
+  margin: 0 0 clamp(14px, 3vh, 24px);
+  border-radius: 50%;
+  background:
+    radial-gradient(circle, #ffd45e 0 13%, #a86026 14% 18%, transparent 19%),
+    repeating-conic-gradient(from 0deg, #16c9ff 0 9deg, #0a3d5e 9deg 45deg);
+  box-shadow:
+    0 0 0 clamp(7px, 1.3vh, 10px) #111a22,
+    0 0 0 calc(clamp(7px, 1.3vh, 10px) + 2px) #2b3a46,
+    0 0 22px #00cfff66;
+  animation: ls-spin 0.8s linear infinite;
+}
+#loading-screen .ls-wheel span {
+  position: absolute;
+  inset: 30%;
+  border-radius: 50%;
+  background: radial-gradient(circle, #ffe9a1, #f5ad33 60%, #a86026);
+}
+#loading-screen .ls-bar {
+  position: relative;
+  width: min(100%, 440px);
+  height: 14px;
+  border: 1px solid #85f6ecc5;
+  border-radius: 999px;
+  background: #031a2ccc;
+  box-shadow:
+    inset 0 1px 4px #000a,
+    0 0 14px #00baff4d;
+  overflow: hidden;
+}
+#loading-screen .ls-fill {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, #0b8fd6, #19ddff 55%, #ffd45e);
+  transform-origin: left center;
+  transform: scaleX(0);
+  transition: transform 0.25s ease-out;
+}
+#loading-screen .ls-shine {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 30%;
+  background: linear-gradient(90deg, #fff0, #ffffff70, #fff0);
+  animation: ls-shine 1.25s ease-in-out infinite;
+}
+#loading-screen .ls-stage {
+  min-height: 1.4em;
+  margin-top: 10px;
+  font-size: clamp(12px, 1.5vw, 14px);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #b6e6f7;
+}
+#loading-screen .ls-tip {
+  max-width: 560px;
+  margin: clamp(12px, 3vh, 26px) 0 0;
+  font-size: clamp(12px, 1.5vw, 15px);
+  line-height: 1.45;
+  color: #cdefff;
+}
+#loading-screen .ls-tip[hidden] {
+  display: none;
+}
+/* The load gave up waiting (loadingScreen.ts, stuck): the wheel and the shine stop, the tip makes way for the message
+   and the buttons, so it reads as stopped rather than still going. */
+#loading-screen.ls-stalled .ls-wheel,
+#loading-screen.ls-stalled .ls-shine {
+  animation-play-state: paused;
+}
+#loading-screen.ls-stalled .ls-tip {
+  display: none;
+}
+#loading-screen .ls-stuck {
+  margin-top: clamp(12px, 3vh, 24px);
+}
+#loading-screen .ls-stuck[hidden] {
+  display: none;
+}
+#loading-screen .ls-stuck-text {
+  max-width: 460px;
+  margin: 0 auto 14px;
+  font-size: clamp(13px, 1.6vw, 16px);
+  line-height: 1.4;
+  font-weight: 700;
+  color: #ffe08a;
+}
+#loading-screen .ls-stuck-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+@keyframes ls-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes ls-shine {
+  from {
+    transform: translateX(-110%);
+  }
+  to {
+    transform: translateX(360%);
+  }
+}
+@keyframes ls-drift {
+  from {
+    transform: scale(1.04) translate(-1%, 0);
+  }
+  to {
+    transform: scale(1.1) translate(1%, -1%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #loading-screen .ls-backdrop {
+    animation: none;
+  }
+  #loading-screen .ls-wheel {
+    animation-duration: 2.4s;
+  }
+  #loading-screen .ls-shine {
+    animation: none;
+    opacity: 0;
+  }
+}
+@media (orientation: landscape) and (max-height: 560px) {
+  #loading-screen .ls-logo {
+    width: min(40%, 260px);
+    margin-bottom: 8px;
+  }
+  #loading-screen .ls-title {
+    margin-bottom: 10px;
+  }
+  #loading-screen .ls-tip {
+    margin-top: 8px;
+  }
+  #loading-screen .ls-stuck {
+    margin-top: 8px;
+  }
+  #loading-screen .ls-stuck-text {
+    margin-bottom: 8px;
+  }
+}

@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+    <meta name="theme-color" content="#061727" />
+    <title>Coral City Circuit | SuiKart Art Review</title>
+  </head>
+  <body>
+    <div id="coral-preview">
+      <div id="stage">
+        <div id="preview-render" aria-label="Interactive three-dimensional Coral City environment preview"></div>
+        <div class="stage-head">
+          <a href="/" class="back-link">← BACK TO SUIKART</a>
+          <span class="review-tag">ART DIRECTION LAB · NOT PLAYABLE</span>
+        </div>
+        <div class="stage-foot">
+          <span id="stage-status" role="status">Preparing Coral City scenery…</span>
+          <span>DRAG TO ORBIT · SCROLL TO ZOOM</span>
+        </div>
+      </div>
+      <aside class="preview-sidebar">
+        <p class="eyebrow">SUIKART / TRACK 03</p>
+        <h1>CORAL <em>CITY</em><span>CIRCUIT</span></h1>
+        <p class="sidebar-intro">
+          The first real imported models and ocean-floor materials, staged on Coral City's independent 20-metre-wide
+          roadway.
+        </p>
+        <div class="preview-stats">
+          <div>
+            <strong>1,984<span>m</span></strong
+            ><small>Planned course</small>
+          </div>
+          <div>
+            <strong>20<span>m</span></strong
+            ><small>Road width</small>
+          </div>
+          <div><strong>1:20</strong><small>Lap goal</small></div>
+        </div>
+        <h2>EXPLORE OUR CORALS</h2>
+        <p class="section-help">
+          Click any asset to focus the camera. These are actual optimized models from the files you supplied.
+        </p>
+        <div id="model-choices" class="model-choices">
+          <button type="button" data-model="0" class="selected">01 / Branching coral</button>
+          <button type="button" data-model="1">02 / Reef pillar</button>
+          <button type="button" data-model="2">03 / Sculpted fan</button>
+          <button type="button" data-model="3">04 / Reef garden</button>
+          <button type="button" data-model="4">05 / Short coral</button>
+        </div>
+        <h2>IMPORTED MATERIALS</h2>
+        <div class="materials">
+          <figure>
+            <img src="/coral-city/textures/coral_ground_02-albedo.webp" alt="Coral ground texture" />
+            <figcaption>Coral Ground</figcaption>
+          </figure>
+          <figure>
+            <img src="/coral-city/textures/coral_fort_wall_03-albedo.webp" alt="Coral wall texture" />
+            <figcaption>Fort Wall</figcaption>
+          </figure>
+          <figure>
+            <img src="/coral-city/textures/lambis_shell-albedo.webp" alt="Lambis shell material" />
+            <figcaption>Pearl Shell</figcaption>
+          </figure>
+          <figure>
+            <img src="/coral-city/textures/rock_moss_set_01-albedo.webp" alt="Rock material" />
+            <figcaption>Reef Stone</figcaption>
+          </figure>
+        </div>
+        <p class="review-note">
+          Review stage only: no finished buildings, ocean hazards, checkpoints, race physics or final lighting yet. Oval
+          Jump Test has not been altered.
+        </p>
+        <p class="credit-line">
+          Coral models:
+          <a
+            href="https://sketchfab.com/3d-models/soft-coral-set-256355f15fcb4095af17b75ae572bff0"
+            target="_blank"
+            rel="noreferrer"
+            >Kanna-Nakajima (CC BY)</a
+          >. Materials: <a href="https://polyhaven.com/" target="_blank" rel="noreferrer">Poly Haven (CC0)</a>.
+        </p>
+      </aside>
+    </div>
+    <script type="module" src="/src/coralCityPreview.ts"></script>
+  </body>
+</html>

@@ -1,0 +1,52 @@
+name: Build
+on:
+  push:
+    branches: [main, 'feat/**']
+  pull_request:
+    branches: [main]
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  game:
+    name: Game (tests, type checks, bundles)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .node-version
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            race-worker/package-lock.json
+      - run: npm ci
+      - name: Formatting
+        run: npm run format:check
+      - run: npm run build
+      - name: Race Worker packages
+        working-directory: race-worker
+        run: npm ci
+
+  race-server:
+    name: Race server (Node tests, Worker type check)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .node-version
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            server/package-lock.json
+            race-worker/package-lock.json
+      # The servers import the shared sim, which uses the root's @mysten/sui.
+      - run: npm ci
+      - working-directory: server
+        run: npm ci && npm run typecheck && npm test
+      - working-directory: race-worker
+        run: npm ci && npm run typecheck
+      - name: Race Worker tests (online games, in Cloudflare's local runtime)
+        working-directory: race-worker
+        run: npm run test:online && npm run test:profile && npm run proof

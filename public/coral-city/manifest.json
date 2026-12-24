@@ -1,0 +1,180 @@
+{
+  "version": 1,
+  "status": "review-only",
+  "previewUrl": "/tools/coral-city-preview.html",
+  "source": "user uploads 2026-10-21",
+  "licenseNotice": "Soft Coral Set © Kanna-Nakajima — CC BY. Poly Haven textures CC0.",
+  "models": [
+    {
+      "id": "branching",
+      "file": "coral-coral13-coral.glb",
+      "source": "soft-coral-set",
+      "triangles": 2682
+    },
+    {
+      "id": "pillar",
+      "file": "coral-coral17-coral.glb",
+      "source": "soft-coral-set",
+      "triangles": 936
+    },
+    {
+      "id": "fan",
+      "file": "coral-coral14-coral.glb",
+      "source": "soft-coral-set",
+      "triangles": 3000
+    },
+    {
+      "id": "garden",
+      "file": "coral-coral02_low-coral2.glb",
+      "source": "soft-coral-set",
+      "triangles": 462
+    },
+    {
+      "id": "short",
+      "file": "coral-coral01_low-coral2.glb",
+      "source": "soft-coral-set",
+      "triangles": 208
+    }
+  ],
+  "textureSets": [
+    {
+      "id": "coral_fort_wall_03",
+      "license": "CC0",
+      "type": "material",
+      "maps": [
+        "albedo",
+        "normal",
+        "roughness"
+      ]
+    },
+    {
+      "id": "coral_ground_02",
+      "license": "CC0",
+      "type": "material",
+      "maps": [
+        "albedo",
+        "normal",
+        "roughness"
+      ]
+    },
+    {
+      "id": "lambis_shell",
+      "license": "CC0",
+      "type": "material-only; mesh remains .blend",
+      "maps": [
+        "albedo",
+        "normal",
+        "roughness"
+      ]
+    },
+    {
+      "id": "rock_moss_set_01",
+      "license": "CC0",
+      "type": "material-only; mesh remains .blend",
+      "maps": [
+        "albedo",
+        "normal",
+        "roughness"
+      ]
+    }
+  ],
+  "pending": [
+    {
+      "id": "smithsonian-branching-coral",
+      "reason": "100000 triangles; requires real LOD and camera QA before shipping"
+    },
+    {
+      "id": "lambis-shell-mesh",
+      "reason": "Blender source mesh requires export as GLB"
+    },
+    {
+      "id": "rock-moss-mesh",
+      "reason": "Blender source meshes require GLB export"
+    }
+  ],
+  "assetProps": {
+    "note": "Drop a GLB at props/<name>.glb to replace the procedural stand-in automatically (Y up, +Z faces road, base at origin; auto-fit to dims).",
+    "items": [
+      {
+        "name": "city-gate",
+        "file": "props/city-gate.glb",
+        "dims": [
+          26,
+          18,
+          6
+        ],
+        "status": "procedural-stand-in"
+      },
+      {
+        "name": "pearl-lantern",
+        "file": "props/pearl-lantern.glb",
+        "dims": [
+          1.2,
+          3.5,
+          1.2
+        ],
+        "status": "procedural-stand-in"
+      },
+      {
+        "name": "coral-tower",
+        "file": "props/coral-tower.glb",
+        "dims": [
+          12,
+          30,
+          12
+        ],
+        "status": "procedural-stand-in"
+      },
+      {
+        "name": "giant-clam",
+        "file": "props/giant-clam.glb",
+        "dims": [
+          6,
+          3.2,
+          5
+        ],
+        "status": "procedural-stand-in"
+      },
+      {
+        "name": "sea-urchin",
+        "file": "props/sea-urchin.glb",
+        "dims": [
+          2,
+          1.6,
+          2
+        ],
+        "status": "procedural-stand-in"
+      },
+      {
+        "name": "jellyfish",
+        "file": "props/jellyfish.glb",
+        "dims": [
+          2.4,
+          3,
+          2.4
+        ],
+        "status": "procedural-stand-in"
+      },
+      {
+        "name": "market-stall",
+        "file": "props/market-stall.glb",
+        "dims": [
+          5,
+          4,
+          4
+        ],
+        "status": "procedural-stand-in"
+      },
+      {
+        "name": "mermaid-statue",
+        "file": "props/mermaid-statue.glb",
+        "dims": [
+          7,
+          10,
+          7
+        ],
+        "status": "procedural-stand-in"
+      }
+    ]
+  }
+}

@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+    <meta name="theme-color" content="#0b2c42" />
+    <title>Billboards | SuiKart</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        height: 100%;
+        overflow: hidden;
+        background: #0b2c42;
+        color: #e8f8ff;
+        font:
+          15px/1.45 system-ui,
+          Arial,
+          sans-serif;
+      }
+      #view {
+        position: fixed;
+        inset: 0;
+      }
+      #view canvas {
+        display: block;
+        width: 100%;
+        height: 100%;
+      }
+      .bar {
+        position: fixed;
+        left: 0;
+        right: 0;
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+        align-items: center;
+        padding: 10px 12px;
+        background: rgba(8, 30, 46, 0.72);
+      }
+      .bar.top {
+        top: 0;
+      }
+      .bar.bottom {
+        bottom: 0;
+        font-size: 13px;
+        color: #b9e3f2;
+      }
+      a {
+        color: #7fe8ff;
+        font-weight: 800;
+        text-decoration: none;
+        margin-right: 8px;
+      }
+      button {
+        cursor: pointer;
+        border: 0;
+        border-radius: 10px;
+        background: #167fb3;
+        color: #fff;
+        font:
+          800 14px system-ui,
+          Arial,
+          sans-serif;
+        padding: 9px 14px;
+        touch-action: manipulation;
+      }
+      button.on {
+        background: #2ecc9d;
+        color: #092b36;
+      }
+      #stats {
+        margin-left: auto;
+        font-variant-numeric: tabular-nums;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="view" aria-label="Three-dimensional view of the roadside billboards"></div>
+    <div class="bar top">
+      <a href="/">← SUIKART</a>
+      <button type="button" id="day" class="on">Day</button>
+      <button type="button" id="night">Night</button>
+      <span id="views"></span>
+      <span id="stats" role="status"></span>
+    </div>
+    <div class="bar bottom">
+      Drag to orbit, scroll to zoom. Posters: public/billboards/&lt;name&gt;.webp, 2048 × 1024 (2:1). A missing poster
+      shows the "your brand here" stand-in.
+    </div>
+    <script type="module" src="/src/billboardPreview.ts"></script>
+  </body>
+</html>

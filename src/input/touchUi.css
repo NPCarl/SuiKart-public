@@ -1,0 +1,543 @@
+/* On-screen touch controls (src/input/touchUi.ts). Only on touch devices (body.touch-ui), only while racing. */
+#touch {
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  display: none;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+  pointer-events: auto;
+}
+body.touch-ui:not(.in-menu) #touch {
+  display: block;
+}
+body.in-results #touch {
+  display: none !important;
+}
+#touch .tbtn {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  pointer-events: none;
+  font:
+    900 13px/1 system-ui,
+    Arial,
+    sans-serif;
+  letter-spacing: 0.06em;
+  color: #eafcff;
+  text-shadow: 0 1px 2px #001424;
+  border: 2px solid #9fe9ffb0;
+  background: radial-gradient(circle at 35% 28%, #2f7fa8d9, #0b3550d9 70%);
+  box-shadow:
+    inset 0 2px 0 #d4faff55,
+    0 4px 10px #0008;
+  transition:
+    transform 0.06s ease-out,
+    filter 0.06s;
+}
+#touch .tbtn[hidden] {
+  display: none;
+}
+#touch .tbtn.held {
+  transform: scale(0.93);
+  filter: brightness(1.35);
+}
+#touch .tbtn-drift,
+#touch .tbtn-boost {
+  border: 0;
+  background: none;
+  box-shadow: none;
+}
+#touch .tbtn-drift::before,
+#touch .tbtn-boost::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: center/contain no-repeat;
+  filter: drop-shadow(0 3px 4px #000b);
+  transition: filter 0.15s;
+}
+#touch .tbtn-drift::before {
+  background-image: url('/ui/drift-button.webp');
+}
+#touch .tbtn-boost::before {
+  background-image: url('/ui/boost-button.webp');
+}
+#touch .tbtn-drift span,
+#touch .tbtn-boost span {
+  position: relative;
+  align-self: end;
+  margin-bottom: -5px;
+  font-size: 10px;
+  color: #eafcff;
+  text-shadow: none;
+  background: #0b2a3ee6;
+  border: 1px solid #9fe9ff55;
+  border-radius: 6px;
+  padding: 2px 5px;
+}
+/* BOOST with nothing to spend is the same button gone cold; ready, it lights up and pulses. */
+#touch .tbtn-boost::before {
+  filter: grayscale(0.9) brightness(0.62) drop-shadow(0 3px 4px #000b);
+}
+#touch .tbtn-boost span {
+  opacity: 0.6;
+}
+#touch .tbtn-boost.ready::before {
+  filter: drop-shadow(0 3px 4px #000b);
+}
+#touch .tbtn-boost.ready span {
+  opacity: 1;
+  color: #06182a;
+  background: #ffd76a;
+  border-color: #fff3c4;
+}
+#touch .tbtn-boost.ready {
+  animation: tbtnReady 1.4s ease-in-out infinite;
+}
+#touch .tbtn-boost.held {
+  transform: scale(0.9);
+  filter: brightness(1.3);
+}
+@keyframes tbtnReady {
+  0%,
+  100% {
+    box-shadow:
+      0 0 0 2px #7fd4ff66,
+      0 0 8px 2px #4db8ff80;
+  }
+  50% {
+    box-shadow:
+      0 0 0 3px #b8e9ffcc,
+      0 0 22px 6px #4db8ffe6;
+  }
+}
+#touch .tbtn-brake,
+#touch .tbtn-gas {
+  border-radius: 14px;
+  border: 0;
+  background: none;
+  box-shadow: none;
+}
+#touch .tbtn-brake::before,
+#touch .tbtn-gas::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 15px;
+  background: center/contain no-repeat;
+  filter: drop-shadow(0 3px 3px #000b);
+}
+#touch .tbtn-brake::before {
+  background-image: url('/ui/brake-original.webp');
+}
+#touch .tbtn-gas::before {
+  background-image: url('/ui/gas-original.webp');
+}
+#touch .tbtn-brake span,
+#touch .tbtn-gas span {
+  position: relative;
+  align-self: end;
+  font-size: 10px;
+  background: #0b2a3ee0;
+  border-radius: 6px;
+  padding: 2px 5px;
+}
+#touch .tbtn-left,
+#touch .tbtn-right {
+  border-radius: 16px;
+  font-size: 24px;
+}
+/* The thumb slider: a faint hint where the thumb rests, and a guide that follows the thumb. */
+#touch .slider-hint {
+  position: absolute;
+  height: 44px;
+  display: none;
+  place-items: center;
+  border-radius: 22px;
+  border: 1px dashed #9fe9ff55;
+  color: #d7f6ffa0;
+  font:
+    800 11px/1 system-ui,
+    Arial,
+    sans-serif;
+  letter-spacing: 0.08em;
+  pointer-events: none;
+  transition: opacity 0.3s;
+}
+#touch[data-steer='slider'] .slider-hint {
+  display: grid;
+}
+#touch .slider-hint.used {
+  opacity: 0;
+}
+#touch .slider-guide {
+  position: absolute;
+  height: 48px;
+  pointer-events: none;
+}
+#touch .slider-guide[hidden] {
+  display: none;
+}
+#touch .sg-track {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 20px;
+  height: 8px;
+  border-radius: 4px;
+  background: linear-gradient(90deg, #ffb627aa, #0b3550aa 40%, #0b3550aa 60%, #ffb627aa);
+}
+#touch .sg-centre {
+  position: absolute;
+  left: calc(50% - 1px);
+  top: 12px;
+  width: 2px;
+  height: 24px;
+  background: #d7f6ffaa;
+}
+#touch .sg-knob {
+  position: absolute;
+  left: calc(50% - 22px);
+  top: 2px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 2px solid #d7f6ff;
+  background: #2f7fa880;
+  box-shadow: 0 2px 8px #0008;
+}
+/* Item slot and pause button on touch: thumb-sized, clear of the notch, mirrored for left-handed play. */
+body.touch-ui #item-slot {
+  min-width: 56px;
+  min-height: 56px;
+}
+body.touch-ui.touch-left #item-slot {
+  left: auto;
+  right: max(14px, env(safe-area-inset-right));
+}
+body.touch-ui #pause-btn {
+  width: 48px;
+  height: 48px;
+  font-size: 18px;
+  top: max(10px, env(safe-area-inset-top));
+  touch-action: none;
+}
+/* TOUCH CONTROLS panel */
+#touch-panel {
+  position: fixed;
+  inset: 0;
+  z-index: 55;
+  display: grid;
+  place-items: center;
+  background: #020d16d9;
+  padding: max(10px, env(safe-area-inset-top)) max(10px, env(safe-area-inset-right))
+    max(10px, env(safe-area-inset-bottom)) max(10px, env(safe-area-inset-left));
+  color: #d8ecf7;
+}
+#touch-panel[hidden] {
+  display: none;
+}
+#touch-panel .card {
+  width: min(96vw, 560px);
+  max-height: 100%;
+  overflow: auto;
+  overscroll-behavior: contain;
+  background: #0b2a3ef7;
+  border: 2px solid #63d8ff;
+  border-radius: 20px;
+  padding: 16px 18px;
+  box-shadow: 0 10px 40px #000a;
+}
+#touch-panel .ktitle {
+  margin: 0 0 10px;
+}
+#touch-panel .tp-row {
+  display: grid;
+  grid-template-columns: 7.5em 1fr;
+  align-items: center;
+  gap: 8px;
+  margin: 8px 0 4px;
+}
+#touch-panel .tp-row b {
+  color: #fff;
+  font-size: 13px;
+  letter-spacing: 0.06em;
+}
+#touch-panel .tp-opts {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+#touch-panel .tp-opts {
+  padding: 5px 4px;
+}
+#touch-panel .tp-opts .kb {
+  flex: 1 1 0;
+  min-height: 40px !important;
+  min-width: 56px !important;
+}
+#touch-panel .tp-opts .kb:disabled {
+  opacity: 0.45;
+}
+#touch-panel .tp-sub {
+  margin: 2px 0 8px;
+  font-size: 13px;
+  line-height: 1.4;
+  color: #9fc6da;
+}
+#touch-panel .tp-msg {
+  min-height: 1.2em;
+  margin: 4px 0;
+  text-align: center;
+  font-size: 13px;
+  color: #ffdc62;
+}
+#touch-panel .tp-msg:empty {
+  display: none;
+}
+#touch-panel .tp-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+}
+#touch-panel .tp-actions {
+  justify-content: center;
+  padding: 6px 4px 4px;
+}
+#touch-panel .tp-actions .kb {
+  flex: 0 1 220px;
+}
+@media (max-height: 430px) {
+  #touch-panel .card {
+    padding: 10px 14px;
+  }
+  #touch-panel .ktitle {
+    margin-bottom: 4px;
+  }
+  #touch-panel .tp-row {
+    margin: 4px 0 2px;
+  }
+  #touch-panel .tp-sub {
+    margin: 0 0 4px;
+    font-size: 12px;
+  }
+}
+@media (max-width: 480px) {
+  #touch-panel .tp-row {
+    grid-template-columns: 1fr;
+  }
+}
+/* TOUCH CONTROLS on the kart screen: a glass pill (.kb), touch devices only. */
+body:not(.touch-ui) #touch-btn {
+  display: none !important;
+}
+#touch-btn .new-tag {
+  display: none;
+}
+#touch-btn.has-new .new-tag {
+  display: block;
+  position: absolute;
+  right: -6px;
+  top: -8px;
+  font-style: normal;
+  padding: 2px 5px;
+  border-radius: 7px;
+  background: #ffcf3a;
+  color: #06182a;
+  font:
+    800 9px/1 system-ui,
+    Arial,
+    sans-serif;
+  letter-spacing: 0.08em;
+  box-shadow: 0 1px 4px #0008;
+}
+body.touch-ui #pause-touch:not([hidden]) {
+  display: block;
+}
+@media (prefers-reduced-motion: reduce) {
+  #touch .tbtn-boost.ready {
+    animation: none;
+  }
+}
+/* Measuring what buttons must not cover, from the menus: laid out, never seen. */
+body.touch-measure #item-slot,
+body.touch-measure #pause-btn,
+body.touch-measure #look-btn,
+body.touch-measure #audio-ui {
+  display: block !important;
+  visibility: hidden !important;
+}
+/* Layout editor (signed-in wallets): the buttons on a dimmed screen, the no-go areas marked. */
+#touch-editor {
+  position: fixed;
+  inset: 0;
+  z-index: 56;
+  background: #031a29f0;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  color: #d8ecf7;
+}
+#touch-editor[hidden] {
+  display: none;
+}
+#touch-editor .te-safe {
+  position: absolute;
+  border: 1px dashed #63d8ff55;
+  border-radius: 18px;
+  pointer-events: none;
+}
+#touch-editor .te-keep {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  background: repeating-linear-gradient(45deg, #ff5f5f22 0 8px, #ff5f5f11 8px 16px);
+  border: 1px solid #ff8a8a77;
+  color: #ffb3b3;
+  font:
+    800 10px/1 system-ui,
+    Arial,
+    sans-serif;
+  letter-spacing: 0.08em;
+  pointer-events: none;
+}
+#touch-editor .tbtn {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  font:
+    900 13px/1 system-ui,
+    Arial,
+    sans-serif;
+  letter-spacing: 0.06em;
+  color: #eafcff;
+  border: 2px solid #9fe9ffb0;
+  background: radial-gradient(circle at 35% 28%, #2f7fa8, #0b3550 70%);
+  box-shadow: 0 4px 10px #0008;
+  cursor: grab;
+  touch-action: none;
+}
+#touch-editor .tbtn-drift,
+#touch-editor .tbtn-boost {
+  border: 0;
+  background: center/contain no-repeat;
+  box-shadow: none;
+  filter: drop-shadow(0 3px 4px #000b);
+}
+/* The pedals look like themselves in the editor too. */
+#touch-editor .tbtn-brake,
+#touch-editor .tbtn-gas {
+  border: 0;
+  box-shadow: none;
+  background: center top/auto calc(100% - 15px) no-repeat;
+  filter: drop-shadow(0 3px 3px #000b);
+}
+#touch-editor .tbtn-brake {
+  background-image: url('/ui/brake-original.webp');
+}
+#touch-editor .tbtn-gas {
+  background-image: url('/ui/gas-original.webp');
+}
+#touch-editor .tbtn-brake span,
+#touch-editor .tbtn-gas span {
+  align-self: end;
+  font-size: 10px;
+  background: #0b2a3ee0;
+  border-radius: 6px;
+  padding: 2px 5px;
+}
+#touch-editor .tbtn-drift {
+  background-image: url('/ui/drift-button.webp');
+}
+#touch-editor .tbtn-boost {
+  background-image: url('/ui/boost-button.webp');
+}
+#touch-editor .tbtn-drift span,
+#touch-editor .tbtn-boost span {
+  align-self: end;
+  margin-bottom: -5px;
+  font-size: 10px;
+  background: #0b2a3ee6;
+  border: 1px solid #9fe9ff55;
+  border-radius: 6px;
+  padding: 2px 5px;
+}
+#touch-editor .tbtn-brake,
+#touch-editor .tbtn-gas,
+#touch-editor .tbtn-left,
+#touch-editor .tbtn-right {
+  border-radius: 14px;
+}
+#touch-editor .tbtn.sel {
+  outline: 3px solid #ffdc62;
+  outline-offset: 3px;
+}
+#touch-editor .tbtn.blocked {
+  outline: 3px solid #ff5f5f;
+  outline-offset: 3px;
+}
+#touch-editor .te-bar {
+  position: absolute;
+  left: 50%;
+  top: var(--top);
+  transform: translateX(-50%);
+  width: min(480px, calc(100vw - 330px));
+  min-width: 300px;
+  background: #0b2a3ef2;
+  border: 2px solid #63d8ff;
+  border-radius: 16px;
+  padding: 8px 10px;
+  text-align: center;
+  box-shadow: 0 8px 30px #000a;
+}
+#touch-editor .te-bar p {
+  margin: 0 0 6px;
+  font-size: 12px;
+  line-height: 1.35;
+}
+#touch-editor .te-bar input[type='range'] {
+  width: min(180px, 40vw);
+  vertical-align: middle;
+  min-height: 32px;
+}
+#touch-editor .te-actions {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+}
+#touch-editor .te-actions {
+  padding: 5px 4px;
+}
+#touch-editor .te-actions .kb {
+  min-height: 40px !important;
+  padding: 0 6px !important;
+  font-size: 11px !important;
+}
+#touch-editor .te-bar.low {
+  top: auto;
+  bottom: var(--bottom);
+}
+#touch-editor.dragging .te-bar {
+  opacity: 0.35;
+  pointer-events: none;
+}
+/* Only the bar's own controls take touches: a button under its see-through parts can still be dragged. */
+#touch-editor .te-bar {
+  pointer-events: none;
+  background: #0b2a3ec4;
+}
+#touch-editor .te-bar button,
+#touch-editor .te-bar input {
+  pointer-events: auto;
+}
+#touch-panel .tp-opts button:disabled {
+  opacity: 0.45;
+}

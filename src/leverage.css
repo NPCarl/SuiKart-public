@@ -1,0 +1,125 @@
+#speed-lines {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.25s linear;
+  background: repeating-conic-gradient(
+    from 0deg at 50% 48%,
+    #ffffff00 0deg 5deg,
+    #ffffff38 5.4deg 5.8deg,
+    #ffffff00 6.2deg 11deg
+  );
+  -webkit-mask: radial-gradient(ellipse 60% 55% at 50% 48%, transparent 55%, #000 100%);
+  mask: radial-gradient(ellipse 60% 55% at 50% 48%, transparent 55%, #000 100%);
+  animation: speed-lines-spin 1.4s linear infinite;
+}
+@keyframes speed-lines-spin {
+  to {
+    transform: rotate(11deg);
+  }
+}
+body.in-menu #speed-lines {
+  display: none;
+}
+/* 100x: a red margin-call pulse round the edge of the screen while racing. */
+body:not(.in-menu)[data-lev='100x']::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  box-shadow: inset 0 0 60px 6px #ff1f3f55;
+  animation: margin-call 1.1s ease-in-out infinite;
+}
+@keyframes margin-call {
+  50% {
+    box-shadow: inset 0 0 90px 14px #ff1f3f88;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #speed-lines,
+  body:not(.in-menu)[data-lev='100x']::after,
+  body[data-lev='100x'] #dash .dash-lev {
+    animation: none;
+  }
+}
+/* Pump: the field just stepped up. A green-candle flash and the new class. */
+#pump-flash {
+  position: fixed;
+  inset: 0;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  opacity: 0;
+  font:
+    italic 1000 clamp(44px, 9vw, 110px)/1 system-ui,
+    Arial,
+    sans-serif;
+  color: #d9ffe9;
+  text-shadow:
+    0 5px 0 #0d6b3e,
+    0 0 30px #3dff98;
+}
+#pump-flash.show {
+  animation: pump-flash 1.3s ease-out both;
+}
+@keyframes pump-flash {
+  0% {
+    opacity: 0;
+    transform: scale(0.7);
+    background: radial-gradient(ellipse at 50% 100%, #2dff8a66, transparent 70%);
+  }
+  15% {
+    opacity: 1;
+    transform: scale(1.06);
+  }
+  70% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.02) translateY(-30px);
+    background: radial-gradient(ellipse at 50% 100%, #2dff8a00, transparent 70%);
+  }
+}
+#menu #leverage-picker .lev-pump.on {
+  background: linear-gradient(#b7ffd2, #26c96f);
+  border-color: #e2ffec;
+  box-shadow: 0 0 14px #2fe38088;
+}
+@media (prefers-reduced-motion: reduce) {
+  #pump-flash.show {
+    animation-duration: 0.01s;
+  }
+}
+
+/* The class on the dashboard, in each class's colour. */
+body[data-lev='5x'] #dash .dash-lev {
+  color: #7ef0bf;
+  border-color: rgba(126, 240, 191, 0.8);
+}
+body[data-lev='50x'] #dash .dash-lev {
+  color: #ffad55;
+  border-color: rgba(255, 173, 85, 0.85);
+}
+body[data-lev='100x'] #dash .dash-lev {
+  color: #fff;
+  background: rgba(255, 74, 98, 0.75);
+  border-color: #ffd0d0;
+  animation: lev-chip 1.1s ease-in-out infinite;
+}
+body.pump-race #dash .dash-lev {
+  color: #04220f;
+  background: linear-gradient(#9dffc4, #2fd07a);
+  border-color: #d6ffe6;
+}
+@keyframes lev-chip {
+  50% {
+    box-shadow: 0 0 12px #ff2b4a;
+  }
+}

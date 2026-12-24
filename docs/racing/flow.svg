@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 638" width="840" height="638" role="img" aria-labelledby="name desc">
+<title id="name">Inside a SuiKart multiplayer race</title>
+<desc id="desc">Your browser sends inputs to a 60 Hz race room and receives 20 snapshots per second. Race events drive Reg’s calls. Players can vote to race again or claim an eligible sponsored trophy on Sui.</desc>
+<defs>
+<linearGradient id="bg" x2="1" y2="1">
+<stop stop-color="#102549"/>
+<stop offset=".65" stop-color="#071326"/>
+<stop offset="1" stop-color="#132539"/>
+</linearGradient>
+<pattern id="grid" width="26" height="26" patternUnits="userSpaceOnUse">
+<path d="M26 0H0V26" fill="none" stroke="#8bbfff" opacity=".09"/>
+</pattern>
+<pattern id="finish" width="22" height="22" patternUnits="userSpaceOnUse">
+<path fill="#b2deff" d="M0 0h11v11H0zM11 11h11v11H11z"/>
+</pattern>
+</defs>
+<rect x="0" y="0" width="840" height="638" rx="18" fill="url(#bg)" stroke="none" opacity="1"/>
+<rect x="0" y="0" width="840" height="638" rx="18" fill="url(#grid)" stroke="none" opacity="1"/>
+<rect x="689" y="22" width="121" height="33" rx="1" fill="url(#finish)" stroke="none" opacity="0.35"/>
+<text x="30" y="49" font-size="32" font-family="Arial, Helvetica, sans-serif" font-weight="700" text-anchor="start" fill="#f4faff">Inside a race</text>
+<text x="253" y="47" font-size="14" font-family="Arial, Helvetica, sans-serif" font-weight="700" text-anchor="start" fill="#68eaff">MULTIPLAYER   /   UP TO SIX DRIVERS</text>
+<rect x="28" y="83" width="280" height="111" rx="13" fill="#102945" stroke="#3d789c" opacity="1"/>
+<g transform="translate(46 100) scale(0.94)">
+<path d="M2 16a14 14 0 1 0 28 0a14 14 0 1 0-28 0 M7 12Q16 5 25 12 M3 15l8 5 3 9M29 15l-8 5-3 9 M14 16a2 2 0 1 0 4 0a2 2 0 1 0-4 0" fill="none" stroke="#68eaff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="88" y="122" font-size="21" font-family="Arial, Helvetica, sans-serif" font-weight="700" text-anchor="start" fill="#68eaff">Your browser</text>
+<text x="48" y="150" font-size="17" font-family="Arial, Helvetica, sans-serif" font-weight="400" text-anchor="start" fill="#f4faff">Predicts your kart’s motion</text>
+<text x="48" y="173" font-size="17" font-family="Arial, Helvetica, sans-serif" font-weight="400" text-anchor="start" fill="#f4faff">as soon as you steer.</text>
+<rect x="532" y="83" width="280" height="111" rx="13" fill="#102945" stroke="#3d789c" opacity="1"/>
+<g transform="translate(550 100) scale(0.94)">
+<path d="M2 16a14 14 0 1 0 28 0a14 14 0 1 0-28 0 M16 16l7-7M6 16h2M16 6v2M24 16h2 M9 23h14" fill="none" stroke="#68eaff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="592" y="122" font-size="21" font-family="Arial, Helvetica, sans-serif" font-weight="700" text-anchor="start" fill="#68eaff">Race room · 60 Hz</text>
+<text x="552" y="150" font-size="17" font-family="Arial, Helvetica, sans-serif" font-weight="400" text-anchor="start" fill="#f4faff">One Durable Object runs</text>
+<text x="552" y="173" font-size="17" font-family="Arial, Helvetica, sans-serif" font-weight="400" text-anchor="start" fill="#f4faff">physics, items and CPUs.</text>
+<text x="420" y="112" font-size="16" font-family="Arial, Helvetica, sans-serif" font-weight="700" text-anchor="middle" fill="#68eaff">60 inputs / second</text>
+<path d="M309 124H530l-7 -6m7 6-7 6" fill="none" stroke="#68eaff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M531 153H310l7 -6m-7 6 7 6" fill="none" stroke="#69f5c7" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="420" y="178" font-size="16" font-family="Arial, Helvetica, sans-serif" font-weight="700" text-anchor="middle" fill="#69f5c7">20 snapshots / second</text>
+<path d="M672 194V220H213V248m-5 -6 5 6 5 -6" fill="none" stroke="#68eaff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M672 220V248m-5 -6 5 6 5 -6" fill="none" stroke="#68eaff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="348" y="207" width="145" height="26" rx="12" fill="#0d203a" stroke="none" opacity="1"/>
+<text x="420" y="225" font-size="13" font-family="Arial, Helvetica, sans-serif" font-weight="700" text-anchor="middle" fill="#68eaff">RACE EVENTS</text>
+<rect x="28" y="251" width="370" height="111" rx="13" fill="#0c2e38" stroke="#308877" opacity="1"/>
+<g transform="translate(46 268) scale(0.94)">
+<path d="M11 7a5 5 0 0 1 10 0v8a5 5 0 0 1-10 0z M6 13v2a10 10 0 0 0 20 0v-2M16 25v5m-6 0h12" fill="none" stroke="#69f5c7" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="88" y="290" font-size="21" font-family="Arial, Helvetica, sans-serif" font-weight="700" text-anchor="start" fill="#69f5c7">Reg Ledger</text>
+<text x="48" y="318" font-size="17" font-family="Arial, Helvetica, sans-serif" font-weight="400" text-anchor="start" fill="#f4faff">A pass or a crash can trigger a call.</text>
+<text x="48" y="341" font-size="17" font-family="Arial, Helvetica, sans-serif" font-weight="400" text-anchor="start" fill="#f4faff">Everyone hears the same line.</text>
+<rect x="442" y="251" width="370" height="111" rx="13" fill="#102945" stroke="#3d789c" opacity="1"/>
+<g transform="translate(460 268) scale(0.94)">
+<path d="M5 30V4Q11 0 17 4T29 4v15q-6 4-12 0T5 19M5 11q6-4 12 0t12 0M13 3v14M21 6v14" fill="none" stroke="#68eaff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="502" y="290" font-size="21" font-family="Arial, Helvetica, sans-serif" font-weight="700" text-anchor="start" fill="#68eaff">Finishing order</text>
+<text x="462" y="318" font-size="17" font-family="Arial, Helvetica, sans-serif" font-weight="400" text-anchor="start" fill="#f4faff">The server decides the result.</text>
+<text x="462" y="341" font-size="17" font-family="Arial, Helvetica, sans-serif" font-weight="400" text-anchor="start" fill="#f4faff">The room keeps a running score.</text>
+<path d="M627 363V390H213V427m-5 -6 5 6 5 -6" fill="none" stroke="#69f5c7" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M627 390V427m-5 -6 5 6 5 -6" fill="none" stroke="#ffd276" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="136" y="378" width="154" height="24" rx="12" fill="#0c2733" stroke="none" opacity="1"/>
+<text x="213" y="395" font-size="13" font-family="Arial, Helvetica, sans-serif" font-weight="700" text-anchor="middle" fill="#69f5c7">KEEP RACING</text>
+<rect x="532" y="378" width="190" height="24" rx="12" fill="#272336" stroke="none" opacity="1"/>
+<text x="627" y="395" font-size="13" font-family="Arial, Helvetica, sans-serif" font-weight="700" text-anchor="middle" fill="#ffd276">OPTIONAL CLAIM</text>
+<rect x="28" y="430" width="370" height="122" rx="13" fill="#0c2e38" stroke="#308877" opacity="1"/>
+<g transform="translate(46 447) scale(0.94)">
+<path d="M28 10A13 13 0 1 0 28 22 M28 2v9H19 M12 10l9 6-9 6Z" fill="none" stroke="#69f5c7" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="88" y="469" font-size="21" font-family="Arial, Helvetica, sans-serif" font-weight="700" text-anchor="start" fill="#69f5c7">Vote for the next track</text>
+<text x="48" y="497" font-size="17" font-family="Arial, Helvetica, sans-serif" font-weight="400" text-anchor="start" fill="#f4faff">Stay in the same room.</text>
+<text x="48" y="520" font-size="17" font-family="Arial, Helvetica, sans-serif" font-weight="400" text-anchor="start" fill="#f4faff">No transaction or gas required.</text>
+<rect x="442" y="430" width="370" height="122" rx="13" fill="#282437" stroke="#bb9454" opacity="1"/>
+<g transform="translate(460 447) scale(0.94)">
+<path d="M8 3H24V11Q24 20 16 22Q8 20 8 11ZM8 6H2Q2 16 10 16M24 6H30Q30 16 22 16M16 22V29M9 29H23" fill="none" stroke="#ffd276" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="502" y="469" font-size="21" font-family="Arial, Helvetica, sans-serif" font-weight="700" text-anchor="start" fill="#ffd276">Sui mainnet trophy</text>
+<text x="462" y="497" font-size="17" font-family="Arial, Helvetica, sans-serif" font-weight="400" text-anchor="start" fill="#f4faff">Eligible racers can approve a mint</text>
+<text x="462" y="520" font-size="17" font-family="Arial, Helvetica, sans-serif" font-weight="400" text-anchor="start" fill="#f4faff">with gas sponsored by Shinami.</text>
+<path d="M29 578H811" fill="none" stroke="#31506b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="31" y="610" font-size="15" font-family="Arial, Helvetica, sans-serif" font-weight="700" text-anchor="start" fill="#68eaff">REPLAY TEST</text>
+<text x="172" y="610" font-size="17" font-family="Arial, Helvetica, sans-serif" font-weight="400" text-anchor="start" fill="#f4faff">Same inputs in Node and the Worker → identical final race state.</text>
+</svg>

@@ -1,0 +1,101 @@
+/* The minimap (src/hud/minimap.ts): the dashboard's glass, cut as a rounded panel. minimap.ts sets the size,
+   the place and the line widths (--road, --edge, --line, in map units); --a / --a-rgb and --tint follow the
+   dashboard's Glow and Glass settings. The road is see-through so the race still shows behind it. */
+#minimap {
+  --a: #5ef2ff;
+  --a-rgb: 94, 242, 255;
+  --tint: 0.3;
+  position: absolute;
+  z-index: 2;
+  border-radius: 18px;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+#minimap[hidden],
+body.in-results #minimap {
+  display: none;
+}
+/* Hidden in the menus but still laid out, so the touch buttons can measure what they must not cover. */
+body.in-menu #minimap {
+  visibility: hidden;
+}
+#minimap .mm-glass {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  /* A little more see-through than the dashboard: the map sits over the scenery, not under the kart. */
+  background-color: rgba(8, 22, 40, calc(var(--tint) * 0.8));
+  background-image:
+    linear-gradient(115deg, rgba(255, 255, 255, 0) 30%, rgba(255, 255, 255, 0.08) 38%, rgba(255, 255, 255, 0) 46%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.18), rgba(255, 255, 255, 0.02) 50%, rgba(var(--a-rgb), 0.08));
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  border-bottom-color: rgba(var(--a-rgb), 0.45);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.25),
+    0 0 10px rgba(var(--a-rgb), 0.18);
+  box-sizing: border-box;
+}
+#minimap[data-blur='1'] .mm-glass {
+  -webkit-backdrop-filter: blur(12px) saturate(160%);
+  backdrop-filter: blur(12px) saturate(160%);
+}
+#minimap.final .mm-glass {
+  border-color: rgba(255, 207, 90, 0.9);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.25),
+    0 0 14px rgba(255, 207, 90, 0.6);
+}
+#minimap .mm-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+#minimap .mm-edge,
+#minimap .mm-fill {
+  fill: none;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+#minimap .mm-edge {
+  stroke: rgba(0, 12, 30, 0.5);
+  stroke-width: var(--edge);
+}
+/* A bridge's edge stops square at its ends, so the road below shows running underneath it. */
+#minimap .mm-edge.mm-bridge {
+  stroke-linecap: butt;
+  stroke: rgba(0, 12, 30, 0.75);
+}
+#minimap .mm-fill {
+  stroke: rgba(255, 255, 255, 0.7);
+  stroke-width: var(--road);
+}
+/* Alternate routes (the High Road and the like): a little thinner and tinted with the glow colour. */
+#minimap .mm-fill.alt {
+  stroke: rgba(var(--a-rgb), 0.55);
+  stroke-width: calc(var(--road) * 0.8);
+}
+#minimap .mm-edge.alt {
+  stroke-width: calc(var(--road) * 0.8 + var(--edge) - var(--road));
+}
+#minimap .mm-start {
+  fill: none;
+  stroke: #fff;
+  stroke-width: var(--line);
+  stroke-linecap: round;
+}
+#minimap .mm-dot {
+  stroke: rgba(0, 10, 25, 0.85);
+  stroke-width: var(--line);
+}
+#minimap .mm-halo {
+  fill: rgba(var(--a-rgb), 0.28);
+}
+#minimap .mm-arrow {
+  fill: var(--a);
+  stroke: #fff;
+  stroke-width: var(--line);
+  stroke-linejoin: round;
+}

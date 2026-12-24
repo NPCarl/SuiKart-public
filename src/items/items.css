@@ -1,0 +1,217 @@
+/* Item slot (greybox). Shows the held item; on phones it is also the one item button. */
+#item-slot {
+  position: absolute;
+  right: 112px;
+  bottom: 24px;
+  width: 66px;
+  height: 66px;
+  padding: 0;
+  border: 0;
+  border-radius: 14px;
+  background: #0b2233cc;
+  box-shadow: inset 0 0 0 2px #ffffff40;
+  display: grid;
+  place-items: center;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  cursor: pointer;
+  z-index: 3;
+}
+#item-slot[hidden],
+body.in-menu #item-slot {
+  display: none;
+}
+#item-slot img {
+  width: 100%;
+  height: 100%;
+  border-radius: 14px;
+  display: block;
+  pointer-events: none;
+}
+#item-slot.empty {
+  opacity: 0.5;
+}
+#item-slot.empty img {
+  visibility: hidden;
+}
+#item-slot:not(.empty) {
+  animation: itemSlotPop 0.25s ease-out;
+}
+#item-slot .item-key {
+  position: absolute;
+  right: -7px;
+  top: -9px;
+  font:
+    800 11px/1 system-ui,
+    Arial,
+    sans-serif;
+  background: #fff;
+  color: #0b2233;
+  border-radius: 6px;
+  padding: 3px 6px;
+  pointer-events: none;
+}
+@keyframes itemSlotPop {
+  from {
+    transform: scale(1.25);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+@media (pointer: coarse) {
+  /* Opposite side from DRIFT, above the steering buttons, under the left thumb. */
+  #item-slot {
+    left: max(14px, env(safe-area-inset-left));
+    right: auto;
+    bottom: calc(138px + env(safe-area-inset-bottom));
+    width: 74px;
+    height: 74px;
+  }
+  #item-slot .item-key {
+    display: none;
+  }
+}
+/* ITEMS on kart select: the game's on/off switch. */
+@media (orientation: landscape) and (max-width: 1100px) and (max-height: 560px) {
+  #menu .items-switch {
+    --ks-w: 70px;
+    --ks-h: 28px;
+  }
+}
+.item-help-icon {
+  width: 22px;
+  height: 22px;
+  vertical-align: -5px;
+  border-radius: 5px;
+}
+/* A gold (catch-up) item: gold glow round the slot. */
+#item-slot.gold {
+  box-shadow:
+    0 0 0 3px #ffcf3a,
+    0 0 18px 4px #ffcf3a99;
+}
+/* Its name, under the slot. */
+#item-slot .item-name {
+  position: absolute;
+  left: 50%;
+  top: calc(100% + 5px);
+  transform: translateX(-50%);
+  white-space: nowrap;
+  font:
+    800 11px/1 system-ui,
+    Arial,
+    sans-serif;
+  letter-spacing: 0.04em;
+  color: #fff;
+  text-shadow: 0 1px 3px #000c;
+  pointer-events: none;
+}
+#item-slot.empty .item-name {
+  display: none;
+}
+/* Hold to charge the second form: a ring fills round the slot while the button is down. */
+#item-slot .item-charge {
+  position: absolute;
+  inset: -7px;
+  border-radius: 20px;
+  pointer-events: none;
+  opacity: 0;
+  background: conic-gradient(#fff var(--charge, 0%), #ffffff00 0);
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
+  padding: 5px;
+}
+#item-slot.charging .item-charge {
+  opacity: 0.95;
+}
+@media (pointer: coarse) {
+  #item-slot .item-name {
+    top: auto;
+    bottom: calc(100% + 5px);
+  }
+}
+/* The player's callout: an item's name when it is picked up, or a word when something catches them. */
+#item-callout {
+  position: absolute;
+  left: 50%;
+  top: 21%;
+  transform: translateX(-50%);
+  z-index: 3;
+  pointer-events: none;
+  text-align: center;
+  display: grid;
+  gap: 4px;
+  justify-items: center;
+  animation: itemCallout 0.28s cubic-bezier(0.2, 1.6, 0.4, 1);
+}
+#item-callout[hidden],
+body.in-menu #item-callout {
+  display: none;
+}
+#item-callout b {
+  font:
+    900 30px/1 system-ui,
+    Arial,
+    sans-serif;
+  letter-spacing: 0.06em;
+  color: #fff;
+  text-shadow:
+    0 2px 0 #0b2233,
+    0 0 14px #0b2233cc;
+  -webkit-text-stroke: 1px #0b2233;
+}
+#item-callout span {
+  font:
+    800 13px/1.2 system-ui,
+    Arial,
+    sans-serif;
+  letter-spacing: 0.03em;
+  color: #eaf6ff;
+  background: #0b2233cc;
+  border-radius: 999px;
+  padding: 5px 12px;
+}
+#item-callout span:empty {
+  display: none;
+}
+#item-callout.gold b {
+  color: #ffcf3a;
+}
+#item-callout.hit b {
+  color: #ff6b6b;
+  font-size: 36px;
+}
+#item-callout.good b {
+  color: #6ee58f;
+}
+@keyframes itemCallout {
+  from {
+    transform: translateX(-50%) scale(0.6);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(-50%) scale(1);
+    opacity: 1;
+  }
+}
+@media (max-height: 480px) {
+  #item-callout {
+    top: 16%;
+  }
+  #item-callout b {
+    font-size: 22px;
+  }
+  #item-callout.hit b {
+    font-size: 26px;
+  }
+  #item-callout span {
+    font-size: 11px;
+  }
+}

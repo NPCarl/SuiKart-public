@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 364 762" width="364" height="762" role="img" aria-labelledby="name desc">
+<title id="name">Inside a SuiKart multiplayer race</title>
+<desc id="desc">Your browser sends inputs to a 60 Hz race room and receives 20 snapshots per second. Race events drive Reg’s calls. Players can vote to race again or claim an eligible sponsored trophy on Sui.</desc>
+<defs>
+<linearGradient id="bg" x2="1" y2="1">
+<stop stop-color="#102549"/>
+<stop offset=".65" stop-color="#071326"/>
+<stop offset="1" stop-color="#132539"/>
+</linearGradient>
+<pattern id="grid" width="26" height="26" patternUnits="userSpaceOnUse">
+<path d="M26 0H0V26" fill="none" stroke="#8bbfff" opacity=".09"/>
+</pattern>
+<pattern id="finish" width="22" height="22" patternUnits="userSpaceOnUse">
+<path fill="#b2deff" d="M0 0h11v11H0zM11 11h11v11H11z"/>
+</pattern>
+</defs>
+<rect x="0" y="0" width="364" height="762" rx="18" fill="url(#bg)" stroke="none" opacity="1"/>
+<rect x="0" y="0" width="364" height="762" rx="18" fill="url(#grid)" stroke="none" opacity="1"/>
+<rect x="277" y="22" width="66" height="33" rx="1" fill="url(#finish)" stroke="none" opacity="0.35"/>
+<text x="17" y="42" font-size="24" font-family="Arial, Helvetica, sans-serif" font-weight="700" text-anchor="start" fill="#f4faff">Inside a race</text>
+<rect x="16" y="66" width="332" height="69" rx="13" fill="#102945" stroke="#3d789c" opacity="1"/>
+<g transform="translate(29 80) scale(0.76)">
+<path d="M2 16a14 14 0 1 0 28 0a14 14 0 1 0-28 0 M7 12Q16 5 25 12 M3 15l8 5 3 9M29 15l-8 5-3 9 M14 16a2 2 0 1 0 4 0a2 2 0 1 0-4 0" fill="none" stroke="#68eaff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="64" y="97" font-size="17" font-family="Arial, Helvetica, sans-serif" font-weight="700" text-anchor="start" fill="#68eaff">Your browser</text>
+<text x="30" y="121" font-size="14" font-family="Arial, Helvetica, sans-serif" font-weight="400" text-anchor="start" fill="#f4faff">Predicts your kart’s motion as you steer.</text>
+<path d="M54 136V190m-5 -6 5 6 5 -6" fill="none" stroke="#68eaff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="66" y="159" font-size="13" font-family="Arial, Helvetica, sans-serif" font-weight="700" text-anchor="start" fill="#68eaff">60 inputs / sec</text>
+<path d="M313 191V137m-5 6 5 -6 5 6" fill="none" stroke="#69f5c7" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="171" y="179" font-size="13" font-family="Arial, Helvetica, sans-serif" font-weight="700" text-anchor="start" fill="#69f5c7">20 snapshots / sec</text>
+<rect x="16" y="193" width="332" height="71" rx="13" fill="#102945" stroke="#3d789c" opacity="1"/>
+<g transform="translate(29 207) scale(0.76)">
+<path d="M2 16a14 14 0 1 0 28 0a14 14 0 1 0-28 0 M16 16l7-7M6 16h2M16 6v2M24 16h2 M9 23h14" fill="none" stroke="#68eaff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="64" y="224" font-size="17" font-family="Arial, Helvetica, sans-serif" font-weight="700" text-anchor="start" fill="#68eaff">Race room · 60 Hz</text>
+<text x="30" y="248" font-size="14" font-family="Arial, Helvetica, sans-serif" font-weight="400" text-anchor="start" fill="#f4faff">One Durable Object runs up to six karts.</text>
+<path d="M36 264V481H55m-6 -5 6 5-6 5" fill="none" stroke="#68eaff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M36 335H55m-6 -5 6 5-6 5" fill="none" stroke="#69f5c7" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="58" y="290" width="290" height="91" rx="13" fill="#0c2e38" stroke="#308877" opacity="1"/>
+<g transform="translate(71 304) scale(0.76)">
+<path d="M11 7a5 5 0 0 1 10 0v8a5 5 0 0 1-10 0z M6 13v2a10 10 0 0 0 20 0v-2M16 25v5m-6 0h12" fill="none" stroke="#69f5c7" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="106" y="321" font-size="17" font-family="Arial, Helvetica, sans-serif" font-weight="700" text-anchor="start" fill="#69f5c7">Reg Ledger</text>
+<text x="72" y="345" font-size="14" font-family="Arial, Helvetica, sans-serif" font-weight="400" text-anchor="start" fill="#f4faff">Race events trigger the same calls</text>
+<text x="72" y="364" font-size="14" font-family="Arial, Helvetica, sans-serif" font-weight="400" text-anchor="start" fill="#f4faff">for everyone in the room.</text>
+<rect x="58" y="406" width="290" height="92" rx="13" fill="#102945" stroke="#3d789c" opacity="1"/>
+<g transform="translate(71 420) scale(0.76)">
+<path d="M5 30V4Q11 0 17 4T29 4v15q-6 4-12 0T5 19M5 11q6-4 12 0t12 0M13 3v14M21 6v14" fill="none" stroke="#68eaff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="106" y="437" font-size="17" font-family="Arial, Helvetica, sans-serif" font-weight="700" text-anchor="start" fill="#68eaff">Finishing order</text>
+<text x="72" y="461" font-size="14" font-family="Arial, Helvetica, sans-serif" font-weight="400" text-anchor="start" fill="#f4faff">The server decides the result</text>
+<text x="72" y="480" font-size="14" font-family="Arial, Helvetica, sans-serif" font-weight="400" text-anchor="start" fill="#f4faff">and updates the room score.</text>
+<path d="M92 498v17H36v157H55m-6 -5 6 5-6 5" fill="none" stroke="#ffd276" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M36 570H55m-6 -5 6 5-6 5" fill="none" stroke="#69f5c7" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="58" y="531" width="290" height="76" rx="13" fill="#0c2e38" stroke="#308877" opacity="1"/>
+<g transform="translate(71 545) scale(0.76)">
+<path d="M28 10A13 13 0 1 0 28 22 M28 2v9H19 M12 10l9 6-9 6Z" fill="none" stroke="#69f5c7" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="106" y="562" font-size="17" font-family="Arial, Helvetica, sans-serif" font-weight="700" text-anchor="start" fill="#69f5c7">Vote and race again</text>
+<text x="72" y="586" font-size="14" font-family="Arial, Helvetica, sans-serif" font-weight="400" text-anchor="start" fill="#f4faff">No gas or transaction required.</text>
+<rect x="58" y="628" width="290" height="92" rx="13" fill="#282437" stroke="#bb9454" opacity="1"/>
+<g transform="translate(71 642) scale(0.76)">
+<path d="M8 3H24V11Q24 20 16 22Q8 20 8 11ZM8 6H2Q2 16 10 16M24 6H30Q30 16 22 16M16 22V29M9 29H23" fill="none" stroke="#ffd276" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="106" y="659" font-size="17" font-family="Arial, Helvetica, sans-serif" font-weight="700" text-anchor="start" fill="#ffd276">Optional Sui trophy</text>
+<text x="72" y="683" font-size="14" font-family="Arial, Helvetica, sans-serif" font-weight="400" text-anchor="start" fill="#f4faff">Eligible racers can approve a mint</text>
+<text x="72" y="702" font-size="14" font-family="Arial, Helvetica, sans-serif" font-weight="400" text-anchor="start" fill="#f4faff">with gas sponsored by Shinami.</text>
+<text x="182" y="746" font-size="14" font-family="Arial, Helvetica, sans-serif" font-weight="700" text-anchor="middle" fill="#68eaff">Replay test • Node and Worker results match</text>
+</svg>

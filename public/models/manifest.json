@@ -1,0 +1,39 @@
+{
+  "shell": {
+    "file": "pearl-roadster-wheels.glb",
+    "rotateYDegrees": 90
+  },
+  "steam": {
+    "file": "brass-baron-wheels.glb",
+    "rotateYDegrees": 90
+  },
+  "ufo": {
+    "file": "saucer-sprint-wheels.glb",
+    "rotateYDegrees": 90
+  },
+  "paper": {
+    "file": "cardboardillac-wheels.glb",
+    "rotateYDegrees": 90,
+    "scaleMultiplier": 1.15
+  },
+  "shopping": {
+    "file": "shop-rod-wheels.glb",
+    "rotateYDegrees": 90
+  },
+  "cloud": {
+    "file": "storm-chaser-wheels.glb",
+    "rotateYDegrees": 90
+  },
+  "iceshark": {
+    "file": "ice-shark-wheels.glb",
+    "rotateYDegrees": 90
+  },
+  "timemachine": {
+    "file": "time-machine-wheels.glb",
+    "rotateYDegrees": 90
+  },
+  "suicart": {
+    "file": "suicart-wheels.glb",
+    "rotateYDegrees": 90
+  }
+}

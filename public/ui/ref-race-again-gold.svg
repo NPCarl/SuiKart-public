@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1340" height="270" viewBox="0 0 1340 270">
+<defs>
+<linearGradient id="g" x2="0" y2="1"><stop stop-color="#fffab0"/><stop offset=".18" stop-color="#ffe943"/><stop offset=".56" stop-color="#ffbb00"/><stop offset=".82" stop-color="#ffdf1d"/><stop offset="1" stop-color="#fff08b"/></linearGradient>
+<linearGradient id="rim" x2="0" y2="1"><stop stop-color="#fff8bd"/><stop offset=".4" stop-color="#bd6c00"/><stop offset=".72" stop-color="#ffe957"/><stop offset="1" stop-color="#965000"/></linearGradient>
+<pattern id="checks" width="56" height="56" patternUnits="userSpaceOnUse"><rect width="56" height="56" fill="#ffd332"/><path d="M0 0h28v28H0zM28 28h28v28H28z" fill="#603600"/></pattern>
+<clipPath id="clip"><rect x="43" y="43" width="1254" height="185" rx="73"/></clipPath>
+</defs>
+<rect x="21" y="23" width="1298" height="224" rx="96" fill="#8b4b00" stroke="#ffdc3e" stroke-width="9"/>
+<rect x="31" y="32" width="1278" height="204" rx="82" fill="url(#rim)" stroke="#fff7af" stroke-width="6"/>
+<rect x="42" y="42" width="1256" height="184" rx="73" fill="url(#g)" stroke="#ffbd12" stroke-width="5"/>
+<g clip-path="url(#clip)" opacity=".82"><path d="M50 45H345L405 225H50Z" fill="url(#checks)"/><path d="M990 225L1050 45H1290V225Z" fill="url(#checks)"/></g>
+<path d="M75 66Q670 23 1265 66" fill="none" stroke="#fffad0" stroke-width="8" opacity=".88"/>
+<path d="M88 207Q670 239 1252 207" fill="none" stroke="#fff5a3" stroke-width="5" opacity=".75"/>
+<text x="670" y="170" text-anchor="middle" font-family="Arial Black,Arial,sans-serif" font-size="90" font-weight="900" font-style="italic" letter-spacing="-2" fill="#00163b" stroke="#002654" stroke-width="2">RACE AGAIN ❯</text>
+</svg>

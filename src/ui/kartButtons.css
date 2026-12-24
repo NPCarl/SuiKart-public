@@ -1,0 +1,699 @@
+@font-face {
+  font-family: 'SuiKart Display';
+  font-style: italic;
+  font-weight: 900;
+  font-display: swap;
+  src: url(./fonts/montserrat-latin-900-italic.woff2) format('woff2');
+}
+@font-face {
+  font-family: 'SuiKart Display';
+  font-style: italic;
+  font-weight: 800;
+  font-display: swap;
+  src: url(./fonts/montserrat-latin-800-italic.woff2) format('woff2');
+}
+/* Country flags as pictures on every device: Windows has no flag emoji and shows the two letters instead. The
+   font only covers the flag characters, so it is safe in front of any other font. */
+@font-face {
+  font-family: 'Twemoji Country Flags';
+  font-display: swap;
+  unicode-range:
+    U+1F1E6-1F1FF, U+1F3F4, U+E0062-E0063, U+E0065, U+E0067, U+E006C, U+E006E, U+E0073-E0074, U+E0077, U+E007F;
+  src: url(./fonts/TwemojiCountryFlags.woff2) format('woff2');
+}
+.flag {
+  font-family: 'Twemoji Country Flags', 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji', sans-serif;
+  font-style: normal;
+  font-weight: 400;
+  letter-spacing: 0;
+  text-shadow: none;
+}
+
+.kb {
+  position: relative;
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  isolation: isolate;
+  cursor: pointer;
+  min-height: 44px !important;
+  min-width: 0 !important;
+  width: auto;
+  margin: 0 !important;
+  padding: 0 20px !important;
+  border: 0 !important;
+  border-radius: 999px !important;
+  font:
+    italic 900 15px/1 'SuiKart Display',
+    system-ui,
+    Arial,
+    sans-serif !important;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  text-shadow: none;
+  color: #fff !important;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  touch-action: manipulation;
+  background:
+    radial-gradient(120% 90% at 20% 0%, #2f8dff55, transparent 60%),
+    radial-gradient(80% 120% at 85% 110%, #19d3ff40, transparent 60%),
+    linear-gradient(180deg, #0d47a8 0%, #07307f 42%, #031b55 100%) !important;
+  box-shadow:
+    0 0 0 2px #7fe6ff,
+    0 0 0 4px #0b3c8f,
+    0 0 12px 2px #2bc4ff88,
+    0 5px 10px #000a,
+    inset 0 -6px 12px #00103a !important;
+  transition:
+    filter 0.15s,
+    transform 0.12s;
+}
+.kb::before {
+  content: '';
+  position: absolute;
+  inset: 3px;
+  border-radius: 999px;
+  border: 1.5px solid #f6c85a;
+  opacity: 0.9;
+  pointer-events: none;
+  z-index: -1;
+  background: linear-gradient(180deg, #ffffff38 0%, #ffffff10 42%, transparent 46%);
+}
+.kb::after {
+  content: '';
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  top: 5px;
+  height: 36%;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #ffffff55, #fff0);
+  pointer-events: none;
+  z-index: -1;
+}
+.kb .t {
+  background: linear-gradient(180deg, #fff 0%, #f4f8ff 38%, #aebfd6 55%, #eef4ff 78%, #fff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 2px 0 #010b33) drop-shadow(0 0 1px #010b33);
+  padding: 2px 1px;
+}
+.kb svg {
+  width: 18px;
+  height: 18px;
+  flex: 0 0 auto;
+  fill: #fff;
+  filter: drop-shadow(0 2px 0 #010b33);
+}
+.kb:hover {
+  filter: brightness(1.12);
+}
+.kb:active {
+  transform: translateY(1px) scale(0.985);
+}
+.kb:focus-visible,
+.kmedal:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 4px;
+}
+.kb:disabled {
+  cursor: default;
+  filter: none;
+  transform: none;
+}
+.kb.sm {
+  min-height: 32px !important;
+  padding: 0 13px !important;
+  font-size: 11.5px !important;
+  gap: 6px;
+}
+.kb.sm svg {
+  width: 14px;
+  height: 14px;
+}
+.kb.sm::after {
+  left: 10px;
+  right: 10px;
+  top: 4px;
+}
+.kb.lg {
+  min-height: 52px !important;
+  padding: 0 28px !important;
+  font-size: 18px !important;
+}
+.kb.lg svg {
+  width: 22px;
+  height: 22px;
+}
+/* Gold: the choice that is on, and the main action. */
+.kb.gold {
+  background:
+    radial-gradient(90% 80% at 30% 0%, #fff7c8cc, transparent 55%),
+    linear-gradient(180deg, #ffe574 0%, #ffc61a 46%, #f59a00 100%) !important;
+  box-shadow:
+    0 0 0 2px #fff0a6,
+    0 0 0 4px #b56a00,
+    0 0 12px 2px #ffc93f88,
+    0 5px 10px #000a,
+    inset 0 -6px 10px #c66a00 !important;
+}
+.kb.gold::before {
+  border-color: #fff6c9;
+}
+.kb.gold .t {
+  background: none;
+  color: #081a57;
+  filter: drop-shadow(0 1px 0 #fff5);
+}
+.kb.gold svg {
+  fill: #081a57;
+  filter: none;
+}
+/* Quiet: the way out (sign out, back, skip). */
+.kb.quiet {
+  background: linear-gradient(180deg, #123a5c, #0a2440) !important;
+  box-shadow:
+    0 0 0 2px #4aa7cf,
+    0 0 0 4px #082038,
+    0 4px 8px #0008,
+    inset 0 -5px 10px #041426 !important;
+}
+.kb.quiet::before {
+  border-color: #6fd6ff55;
+}
+.kb.quiet .t {
+  background: none;
+  color: #cfeeff;
+  filter: drop-shadow(0 2px 0 #021326);
+}
+.kb.quiet svg {
+  fill: #cfeeff;
+}
+
+/* Round medal with an icon: the profile's sections. */
+.kmedal {
+  display: flex !important;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  background: none !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  padding: 2px 0 !important;
+  margin: 0 !important;
+  min-height: 0 !important;
+  min-width: 0 !important;
+  width: auto;
+  border-radius: 12px !important;
+  font:
+    italic 900 11px/1 'SuiKart Display',
+    system-ui,
+    Arial,
+    sans-serif !important;
+  letter-spacing: 0.04em;
+  color: #bfe9ff !important;
+  text-transform: uppercase;
+  white-space: nowrap;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  touch-action: manipulation;
+  text-shadow: 0 2px 0 #021326;
+}
+.kmedal .m {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  position: relative;
+  transition:
+    transform 0.15s,
+    filter 0.15s;
+  background: radial-gradient(circle at 35% 25%, #2f8dff 0, #07307f 55%, #031b55 100%);
+  box-shadow:
+    0 0 0 2px #7fe6ff,
+    0 0 0 4px #0b3c8f,
+    0 0 10px 2px #2bc4ff77,
+    0 4px 8px #0009,
+    inset 0 -6px 10px #00103a;
+}
+.kmedal .m::before {
+  content: '';
+  position: absolute;
+  inset: 3px;
+  border-radius: 50%;
+  border: 1.5px solid #f6c85a;
+  background: linear-gradient(180deg, #ffffff40, #fff0 48%);
+}
+.kmedal svg {
+  width: 30px;
+  height: 30px;
+  position: relative;
+  fill: #fff;
+  filter: drop-shadow(0 2px 0 #010b33);
+}
+.kmedal:hover .m {
+  filter: brightness(1.15);
+  transform: translateY(-1px);
+}
+.kmedal.on {
+  color: #ffdc62 !important;
+}
+.kmedal.on .m {
+  background: radial-gradient(circle at 35% 25%, #fff7c8 0, #ffc61a 50%, #f59a00 100%);
+  box-shadow:
+    0 0 0 2px #fff0a6,
+    0 0 0 4px #b56a00,
+    0 0 12px 3px #ffc93f99,
+    0 4px 8px #0009,
+    inset 0 -6px 10px #c66a00;
+}
+.kmedal.on .m::before {
+  border-color: #fff6c9;
+}
+.kmedal.on svg {
+  fill: #081a57;
+  filter: none;
+}
+@media (max-width: 520px) {
+  .kmedal .m {
+    width: 46px;
+    height: 46px;
+  }
+  .kmedal svg {
+    width: 24px;
+    height: 24px;
+  }
+  .kmedal {
+    font-size: 9.5px !important;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .kb,
+  .kmedal .m {
+    transition: none;
+  }
+}
+
+.ktitle {
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin: 2px 0 10px !important;
+  text-shadow: none !important;
+  font:
+    italic 900 34px/1.05 'SuiKart Display',
+    system-ui,
+    Arial,
+    sans-serif !important;
+  letter-spacing: 0.02em !important;
+  text-transform: uppercase;
+  text-align: center;
+}
+.ktitle .kt-words {
+  position: relative;
+  display: inline-block;
+  padding: 0 0.12em;
+  text-shadow: none;
+  background: linear-gradient(180deg, #fffbe0 0%, #ffe680 26%, #ffc21a 50%, #f59300 66%, #ffd54a 84%, #fff2b0 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-stroke: 1.5px #0a1e5c;
+  paint-order: stroke fill;
+  filter: drop-shadow(0 3px 0 #061444) drop-shadow(0 0 10px #2bc4ffaa) drop-shadow(0 0 2px #061444);
+}
+.ktitle .kt-flag {
+  flex: 0 0 auto;
+  width: 34px;
+  height: 22px;
+  border-radius: 3px;
+  transform: skewX(-14deg);
+  opacity: 0.95;
+  background: conic-gradient(#fff 25%, #0a1e5c 0 50%, #fff 0 75%, #0a1e5c 0) 0 0/11px 11px;
+  box-shadow:
+    0 0 0 2px #7fe6ff,
+    0 0 10px #2bc4ff99;
+}
+.ktitle .kt-flag.l {
+  -webkit-mask: linear-gradient(270deg, #000 40%, #0000);
+  mask: linear-gradient(270deg, #000 40%, #0000);
+}
+.ktitle .kt-flag.r {
+  -webkit-mask: linear-gradient(90deg, #000 40%, #0000);
+  mask: linear-gradient(90deg, #000 40%, #0000);
+}
+@media (max-width: 520px) {
+  .ktitle {
+    font-size: 26px !important;
+    gap: 9px;
+  }
+  .ktitle .kt-flag {
+    width: 24px;
+    height: 16px;
+    background-size: 8px 8px;
+  }
+}
+
+.kswitch {
+  --ks-w: 92px;
+  --ks-h: 38px;
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  padding: 4px !important;
+  min-height: 0 !important;
+  min-width: 0 !important;
+  width: auto !important;
+  background: none !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  backdrop-filter: none;
+  cursor: pointer;
+  touch-action: manipulation;
+  border-radius: 999px !important;
+}
+.kswitch:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
+}
+.ks-track {
+  position: relative;
+  display: block;
+  box-sizing: border-box;
+  width: var(--ks-w);
+  height: var(--ks-h);
+  border-radius: 999px;
+  overflow: hidden;
+  background:
+    radial-gradient(80% 120% at 70% 0%, #1c4d7044, transparent 60%), linear-gradient(180deg, #041426, #0b2d4a);
+  border: 1.5px solid #3f93b8;
+  box-shadow:
+    0 0 0 2px #071a30,
+    0 0 0 3.5px #f6c85a66,
+    inset 0 3px 7px #000c,
+    inset 0 -1px 0 #ffffff1f;
+  transition:
+    background 0.3s,
+    border-color 0.3s,
+    box-shadow 0.3s;
+  isolation: isolate;
+}
+/* the glass gloss along the top */
+.ks-track::after {
+  content: '';
+  position: absolute;
+  left: 12%;
+  right: 12%;
+  top: 2px;
+  height: 32%;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #ffffff30, #fff0);
+  pointer-events: none;
+}
+/* moving light on the water when ON. Seamless loop: upright stripes repeating every 26px, slanted with a skew,
+   and the layer slides exactly one stripe (26px) per cycle, so the last frame is identical to the first.
+   The layer overhangs both ends so the skewed corners and the slide never show an edge inside the capsule. */
+.ks-track::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -52px;
+  right: -26px;
+  opacity: 0;
+  transition: opacity 0.3s;
+  pointer-events: none;
+  background: repeating-linear-gradient(90deg, #ffffff00 0 10px, #ffffff2e 10px 13px, #ffffff00 13px 26px);
+  transform: translateX(0) skewX(-25deg);
+  will-change: transform;
+  animation: ks-flow 1.2s linear infinite;
+}
+@keyframes ks-flow {
+  from {
+    transform: translateX(0) skewX(-25deg);
+  }
+  to {
+    transform: translateX(26px) skewX(-25deg);
+  }
+}
+.ks-state {
+  position: absolute;
+  top: 50%;
+  right: calc(var(--ks-h) * 0.34);
+  transform: translateY(-52%);
+  z-index: 1;
+  font:
+    italic 900 calc(var(--ks-h) * 0.36)/1 'SuiKart Display',
+    system-ui,
+    Arial,
+    sans-serif;
+  letter-spacing: 0.06em;
+  color: #6f93a8;
+  text-shadow: 0 1px 0 #000a;
+  transition:
+    left 0.3s,
+    right 0.3s,
+    color 0.3s;
+}
+.ks-knob {
+  position: absolute;
+  z-index: 2;
+  top: 3px;
+  left: 3px;
+  width: calc(var(--ks-h) - 9px);
+  height: calc(var(--ks-h) - 9px);
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 28%, #fff 0 10%, #e6ebf2 32%, #8c9aa8 100%);
+  box-shadow:
+    0 2px 5px #000b,
+    inset 0 -2px 3px #0004,
+    inset 0 0 0 1.5px #ffffff88;
+  transition:
+    left 0.32s cubic-bezier(0.3, 1.45, 0.6, 1),
+    background 0.3s,
+    box-shadow 0.3s;
+}
+.ks-knob::after {
+  content: '';
+  position: absolute;
+  inset: 26%;
+  border-radius: 50%;
+  border: 1.5px solid #5f6f80aa;
+}
+[aria-checked='true'] > .ks-track {
+  border-color: #bff8ff;
+  background:
+    radial-gradient(90% 120% at 30% 0%, #bdfbff99, transparent 55%),
+    linear-gradient(180deg, #2fe0ef, #0b86c0 70%, #0a5f96);
+  box-shadow:
+    0 0 0 2px #071a30,
+    0 0 0 3.5px #ffd75acc,
+    0 0 14px #46e0ffaa,
+    inset 0 2px 5px #0005,
+    inset 0 -1px 0 #ffffff66;
+}
+[aria-checked='true'] > .ks-track::before {
+  opacity: 1;
+}
+[aria-checked='true'] > .ks-track .ks-state {
+  right: auto;
+  left: calc(var(--ks-h) * 0.34);
+  color: #03284a;
+  text-shadow: 0 1px 0 #ffffff80;
+}
+[aria-checked='true'] > .ks-track .ks-knob {
+  left: calc(var(--ks-w) - var(--ks-h) + 3px);
+  background: radial-gradient(circle at 35% 28%, #fffbe6 0 10%, #ffe174 34%, #f2a20c 78%, #b96a00 100%);
+  box-shadow:
+    0 2px 6px #000a,
+    0 0 10px #ffd34fcc,
+    inset 0 -2px 3px #8a4b0066,
+    inset 0 0 0 1.5px #fff6c9;
+}
+[aria-checked='true'] > .ks-track .ks-knob::after {
+  border-color: #fff6c9cc;
+}
+.kswitch:hover .ks-track,
+[role='switch']:hover > .ks-track {
+  filter: brightness(1.12);
+}
+[role='switch']:active .ks-knob {
+  transform: scale(0.92);
+}
+.kswitch.sm {
+  --ks-w: 62px;
+  --ks-h: 26px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ks-knob,
+  .ks-state,
+  .ks-track {
+    transition: none;
+  }
+  .ks-track::before {
+    animation: none;
+  }
+}
+
+/* ------------------------------------------------------------------ three-stop slider (GRAPHICS LOW / MED / HIGH)
+   A glass rail with a gold medal knob that slides to the setting; the three words are the stops you tap. */
+.kslider {
+  --kn: 34px;
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  align-items: center;
+  width: clamp(210px, 26vw, 300px);
+  height: calc(var(--kn) + 22px);
+  margin: 0 auto;
+  isolation: isolate;
+}
+.kslider .kr {
+  position: absolute;
+  left: calc(var(--kn) / 2 + 4px);
+  right: calc(var(--kn) / 2 + 4px);
+  top: calc(var(--kn) / 2 - 5px);
+  height: 10px;
+  border-radius: 999px;
+  z-index: -1;
+  background: linear-gradient(180deg, #041426, #0b2d4a);
+  border: 1.5px solid #3f93b8;
+  box-shadow:
+    0 0 0 2px #071a30,
+    inset 0 2px 4px #000c;
+}
+.kslider .kf {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  border-radius: 999px;
+  width: 0;
+  transition: width 0.35s cubic-bezier(0.3, 1.25, 0.6, 1);
+  background: linear-gradient(90deg, #0b86c0, #2fe0ef);
+  box-shadow: 0 0 10px #46e0ffaa;
+}
+.kslider .kt {
+  position: absolute;
+  top: 50%;
+  width: 6px;
+  height: 6px;
+  margin: -3px 0 0 -3px;
+  border-radius: 50%;
+  background: #9fd8ee;
+}
+.kslider .kk {
+  position: absolute;
+  top: 0;
+  left: 4px;
+  width: var(--kn);
+  height: var(--kn);
+  border-radius: 50%;
+  z-index: 1;
+  pointer-events: none;
+  background: radial-gradient(circle at 35% 28%, #fffbe6 0 10%, #ffe174 34%, #f2a20c 78%, #b96a00 100%);
+  box-shadow:
+    0 0 0 2px #fff0a6,
+    0 0 0 3.5px #8a4b00,
+    0 0 12px #ffd34fcc,
+    0 3px 6px #000a,
+    inset 0 -3px 4px #8a4b0066;
+  transition: left 0.35s cubic-bezier(0.3, 1.35, 0.6, 1);
+}
+.kslider .kk::after {
+  content: '';
+  position: absolute;
+  inset: 27%;
+  border-radius: 50%;
+  border: 2px solid #fff6c9cc;
+}
+.kslider[data-v='1'] .kk {
+  left: calc(50% - var(--kn) / 2);
+}
+.kslider[data-v='2'] .kk {
+  left: calc(100% - var(--kn) - 4px);
+}
+.kslider[data-v='1'] .kf {
+  width: 50%;
+}
+.kslider[data-v='2'] .kf {
+  width: 100%;
+}
+.kslider .ks-stop {
+  position: relative;
+  display: flex !important;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  height: 100%;
+  margin: 0 !important;
+  padding: 0 !important;
+  min-height: 0 !important;
+  width: auto !important;
+  background: none !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  cursor: pointer;
+  touch-action: manipulation;
+  font:
+    italic 900 11px/1 'SuiKart Display',
+    system-ui,
+    Arial,
+    sans-serif !important;
+  letter-spacing: 0.12em;
+  color: #7fa9c0 !important;
+  text-shadow: 0 1px 0 #000a;
+  transition: color 0.2s;
+}
+.kslider .ks-stop:first-of-type {
+  align-items: flex-start;
+}
+.kslider .ks-stop:last-of-type {
+  align-items: flex-end;
+}
+.kslider .ks-stop:first-of-type span {
+  margin-left: calc(var(--kn) / 2 + 4px);
+  transform: translateX(-50%);
+}
+.kslider .ks-stop:last-of-type span {
+  margin-right: calc(var(--kn) / 2 + 4px);
+  transform: translateX(50%);
+}
+.kslider .ks-stop[aria-checked='true'] {
+  color: #ffdc62 !important;
+  text-shadow:
+    0 0 8px #ffc61a88,
+    0 1px 0 #000a;
+}
+.kslider .ks-stop:hover {
+  color: #dff7ff !important;
+}
+.kslider .ks-stop:focus-visible {
+  outline: none;
+}
+.kslider .ks-stop:focus-visible span {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+  border-radius: 3px;
+}
+.kslider.sm {
+  --kn: 24px;
+  width: 180px;
+}
+.kslider.sm .ks-stop {
+  font-size: 9px !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  .kslider .kk,
+  .kslider .kf {
+    transition: none;
+  }
+}

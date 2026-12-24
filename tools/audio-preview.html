@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+    <meta name="theme-color" content="#0b2c42" />
+    <title>Sound Board | SuiKart</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        min-height: 100%;
+        background: #0b2c42;
+        color: #e8f8ff;
+        font:
+          15px/1.45 system-ui,
+          Arial,
+          sans-serif;
+      }
+      main {
+        max-width: 760px;
+        margin: 0 auto;
+        padding: 62px 16px 48px;
+      }
+      a {
+        color: #7fe8ff;
+      }
+      h1 {
+        margin: 6px 0 4px;
+        font-size: 28px;
+        letter-spacing: 0.02em;
+      }
+      h2 {
+        margin: 30px 0 8px;
+        font-size: 15px;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: #7fe8ff;
+      }
+      p.lead {
+        margin: 6px 0;
+        color: #b9e3f2;
+      }
+      .row {
+        display: grid;
+        grid-template-columns: 44px 1fr auto;
+        align-items: center;
+        gap: 10px;
+        padding: 9px 10px;
+        margin: 6px 0;
+        border: 1px solid #1c5877;
+        border-radius: 12px;
+        background: #10364b;
+      }
+      .row .name {
+        font-weight: 700;
+      }
+      .row code {
+        display: block;
+        font-size: 12px;
+        color: #8fc6dc;
+      }
+      button {
+        cursor: pointer;
+        border: 0;
+        border-radius: 10px;
+        background: #167fb3;
+        color: #fff;
+        font:
+          800 15px system-ui,
+          Arial,
+          sans-serif;
+        padding: 10px 0;
+        width: 44px;
+        touch-action: manipulation;
+      }
+      button.wide {
+        width: auto;
+        padding: 10px 16px;
+      }
+      button.on {
+        background: #2ecc9d;
+        color: #092b36;
+      }
+      .badge {
+        font:
+          800 11px system-ui,
+          Arial,
+          sans-serif;
+        letter-spacing: 0.08em;
+        padding: 4px 8px;
+        border-radius: 999px;
+        white-space: nowrap;
+      }
+      .badge.file {
+        background: #1d6f4b;
+        color: #d8ffe9;
+      }
+      .badge.placeholder {
+        background: #6a5a1b;
+        color: #fff2b8;
+      }
+      .engine {
+        display: grid;
+        gap: 10px;
+        padding: 12px;
+        border: 1px solid #1c5877;
+        border-radius: 12px;
+        background: #10364b;
+      }
+      .engine label {
+        display: grid;
+        grid-template-columns: 90px 1fr;
+        align-items: center;
+        gap: 10px;
+      }
+      .engine .btns {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+      input[type='range'] {
+        width: 100%;
+        accent-color: #46e0c9;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <a href="/">← Back to SuiKart</a>
+      <h1>Sound Board</h1>
+      <p class="lead">
+        Tap ▶ to hear any sound or song. <span class="badge file">FILE</span> means your real file is in the game;
+        <span class="badge placeholder">PLACEHOLDER</span> means the built-in stand-in is playing until a file with that
+        exact name is added.
+      </p>
+      <p class="lead">
+        Use the speaker button at the top to change volume. Phones: make sure the silent switch is off.
+      </p>
+      <div id="board"></div>
+    </main>
+    <script type="module" src="/src/audioPreview.ts"></script>
+  </body>
+</html>

@@ -1,0 +1,805 @@
+/* The race dashboard: one piece of frosted glass (src/hud/dash.ts). No pictures, no extra WebGL work.
+   Sizes are in the dashboard's own pixels; dash.ts scales the whole piece to the window.
+   --a / --a-rgb: the glow colour. --tint: how solid the glass is. --h, --thin, --c: the shape (set by dash.ts). */
+@font-face {
+  font-family: 'SuiKart Dash';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(../ui/fonts/exo-2-latin-600-normal.woff2) format('woff2');
+}
+@font-face {
+  font-family: 'SuiKart Dash';
+  font-style: italic;
+  font-weight: 600;
+  font-display: swap;
+  src: url(../ui/fonts/exo-2-latin-600-italic.woff2) format('woff2');
+}
+@font-face {
+  font-family: 'SuiKart Dash';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(../ui/fonts/exo-2-latin-700-normal.woff2) format('woff2');
+}
+
+#dash {
+  --a: #5ef2ff;
+  --a-rgb: 94, 242, 255;
+  --tint: 0.3;
+  --h: 78px;
+  --thin: 20px;
+  --c: 37px;
+  position: absolute;
+  z-index: 2;
+  display: flex;
+  align-items: flex-start;
+  height: var(--h);
+  pointer-events: none;
+  font:
+    600 11px/1 'SuiKart Dash',
+    system-ui,
+    Arial,
+    sans-serif;
+  letter-spacing: 0.08em;
+  color: #fff;
+  font-variant-numeric: tabular-nums;
+  text-shadow: 0 1px 2px rgba(0, 10, 25, 0.55);
+  white-space: nowrap;
+  user-select: none;
+  -webkit-user-select: none;
+}
+/* Hidden in the menus but still laid out, so the touch buttons can measure what they must not cover. */
+body.in-menu #dash {
+  visibility: hidden;
+}
+body.in-results #dash {
+  display: none;
+}
+#dash i {
+  font-style: normal;
+}
+#dash b {
+  font-weight: 600;
+}
+#dash [hidden] {
+  display: none !important;
+}
+
+/* ---- the glass and its edge */
+#dash .dash-glass {
+  position: absolute;
+  inset: 0;
+  background-color: rgba(8, 22, 40, var(--tint));
+  background-image:
+    linear-gradient(105deg, rgba(255, 255, 255, 0) 30%, rgba(255, 255, 255, 0.09) 37%, rgba(255, 255, 255, 0) 44%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0.03) 45%, rgba(var(--a-rgb), 0.09));
+}
+#dash[data-blur='1'] .dash-glass {
+  -webkit-backdrop-filter: blur(16px) saturate(170%);
+  backdrop-filter: blur(16px) saturate(170%);
+}
+#dash .dash-edge {
+  position: absolute;
+  left: 0;
+  top: 0;
+  overflow: visible;
+}
+#dash[data-blur='1'] .dash-edge {
+  filter: drop-shadow(0 0 6px rgba(var(--a-rgb), 0.35));
+}
+#dash .dash-edge-stop {
+  stop-color: var(--a);
+}
+
+/* ---- the three parts */
+#dash .dash-l,
+#dash .dash-r {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: var(--h);
+  box-sizing: border-box;
+  flex: 0 0 auto;
+}
+#dash .dash-mid {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: var(--thin);
+  box-sizing: border-box;
+  min-width: 0;
+}
+#dash[data-layout='cockpit'] .dash-l {
+  padding: 0 calc(var(--c) + 9px) 0 22px;
+  gap: 16px;
+}
+#dash[data-layout='cockpit'] .dash-r {
+  padding: 0 14px 0 calc(var(--c) + 9px);
+  gap: 14px;
+}
+#dash[data-layout='cockpit'] .dash-mid {
+  align-self: flex-end;
+  padding: 0 calc(var(--c) + 9px);
+}
+#dash[data-layout='visor'] .dash-l {
+  padding: 0 calc(var(--c) + 4px) 0 14px;
+  gap: 10px;
+}
+#dash[data-layout='visor'] .dash-r {
+  padding: 0 6px 0 calc(var(--c) + 10px);
+  gap: 12px;
+}
+#dash[data-layout='visor'] .dash-mid {
+  padding: 0 calc(var(--c) + 8px);
+  gap: 10px;
+}
+
+/* ---- position */
+#dash .dash-place {
+  display: flex;
+  align-items: flex-start;
+  gap: 5px;
+}
+#dash .dash-place-n {
+  font-style: italic;
+  font-size: 52px;
+  line-height: 0.9;
+  letter-spacing: 0;
+  min-width: 0.62em;
+  text-align: right;
+  text-shadow:
+    0 0 14px rgba(var(--a-rgb), 0.55),
+    0 1px 2px rgba(0, 10, 25, 0.5);
+}
+#dash .dash-ord {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-top: 3px;
+}
+#dash .dash-ord-s {
+  font-weight: 700;
+  font-size: 16px;
+  letter-spacing: 0.1em;
+  color: var(--a);
+}
+
+/* ---- laps, clock, lap delta */
+#dash .dash-timing {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  min-width: 138px;
+}
+#dash .dash-lap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+#dash .dash-lap-n {
+  font-size: 9px;
+  letter-spacing: 0.2em;
+  color: #dff4ff;
+}
+#dash .dash-pips {
+  flex: 1;
+  display: flex;
+  gap: 3px;
+  min-width: 36px;
+}
+#dash .dash-pips i {
+  flex: 1;
+  height: 3px;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.24);
+}
+#dash .dash-pips i.done {
+  background: rgba(255, 255, 255, 0.9);
+}
+#dash .dash-pips i.now {
+  background: var(--a);
+  box-shadow: 0 0 7px var(--a);
+}
+#dash .dash-time {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+#dash .dash-clock {
+  font-size: 22px;
+  letter-spacing: 0.03em;
+  min-width: 3.8em;
+}
+#dash .dash-delta {
+  font-size: 11px;
+  letter-spacing: 0.02em;
+  min-width: 3.2em;
+}
+#dash .dash-delta[data-sign='up'] {
+  color: #8dffcb;
+}
+#dash .dash-delta[data-sign='down'] {
+  color: #ffc9b0;
+}
+
+/* ---- gaps to the karts ahead and behind */
+#dash .dash-gap {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+}
+#dash .dash-gap i {
+  color: #dff4ff;
+  min-width: 2.3em;
+}
+#dash .dash-ahead i {
+  text-align: right;
+}
+#dash .dash-chev {
+  width: 6px;
+  height: 8px;
+  fill: var(--a);
+  flex: none;
+}
+#dash .dash-threat {
+  width: 16px;
+  height: 16px;
+  border-radius: 4px;
+  flex: none;
+  animation: dashWarn 0.6s ease-in-out infinite alternate;
+}
+#dash .dash-gap.threat b {
+  color: #ffcf5a;
+}
+#dash .dash-gaps-in {
+  display: none;
+  align-items: center;
+  gap: 7px;
+  min-height: 10px;
+}
+#dash .dash-gaps-in .dash-gap {
+  font-size: 10px;
+  gap: 5px;
+}
+#dash .dash-gap-sep {
+  width: 1px;
+  height: 9px;
+  background: rgba(255, 255, 255, 0.3);
+}
+#dash .dash-behind[hidden] + .dash-gap-sep,
+#dash .dash-gap-sep:has(+ .dash-ahead[hidden]) {
+  display: none;
+}
+#dash[data-layout='cockpit'] .dash-gaps-in {
+  display: flex;
+}
+#dash[data-layout='cockpit'] .dash-mid > .dash-gap {
+  display: none;
+}
+#dash[data-gaps='0'] .dash-gap,
+#dash[data-gaps='0'] .dash-gaps-in {
+  display: none !important;
+}
+
+/* ---- the lap progress line */
+#dash .dash-line {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 36px;
+  height: 100%;
+}
+#dash .dash-track,
+#dash .dash-fill {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 2px;
+  margin-top: -1px;
+  border-radius: 1px;
+}
+#dash .dash-track {
+  background: rgba(255, 255, 255, 0.28);
+}
+#dash .dash-fill {
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+  background: linear-gradient(90deg, rgba(77, 162, 255, 0.2), var(--a));
+  box-shadow: 0 0 8px rgba(var(--a-rgb), 0.8);
+}
+#dash .dash-finish {
+  position: absolute;
+  right: 0;
+  top: 50%;
+  width: 2px;
+  height: 12px;
+  margin-top: -6px;
+  border-radius: 1px;
+  background: #fff;
+}
+#dash .dash-dot {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 10px;
+  height: 10px;
+  margin-left: -5px;
+  box-sizing: border-box;
+  border-radius: 50%;
+  overflow: hidden;
+  background: var(--col, #9fe8ff);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  transform: translate(0, -50%);
+  will-change: transform;
+}
+#dash .dash-dot img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+#dash .dash-dot.me {
+  width: 18px;
+  height: 18px;
+  margin-left: -9px;
+  border: 1.5px solid #fff;
+  box-shadow:
+    0 0 0 3px rgba(var(--a-rgb), 0.35),
+    0 0 12px var(--a);
+}
+#dash[data-line='0'] .dash-line {
+  visibility: hidden;
+}
+
+/* ---- final lap */
+#dash .dash-flash {
+  display: none;
+  position: absolute;
+  inset: 0;
+  place-items: center;
+  font-weight: 700;
+  font-size: 11px;
+  letter-spacing: 0.3em;
+  color: #ffcf5a;
+  text-shadow: 0 0 10px rgba(255, 207, 90, 0.8);
+}
+#dash.final .dash-flash {
+  display: grid;
+  animation: dashFlash 0.5s ease-in-out infinite alternate;
+}
+#dash.final .dash-mid > .dash-gap,
+#dash.final .dash-line {
+  visibility: hidden;
+}
+#dash.final .dash-edge {
+  filter: drop-shadow(0 0 9px rgba(255, 207, 90, 0.9));
+}
+#dash.final .dash-edge-stop {
+  stop-color: #ffcf5a;
+}
+
+/* ---- speed, drift charge, boost */
+#dash .dash-speedbox {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 120px;
+}
+#dash .dash-speedrow {
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+  gap: 8px;
+}
+#dash .dash-speed {
+  font-style: italic;
+  font-size: 44px;
+  line-height: 0.9;
+  letter-spacing: 0;
+  min-width: 1.86em;
+  text-align: right;
+  text-shadow:
+    0 0 14px rgba(var(--a-rgb), 0.55),
+    0 1px 2px rgba(0, 10, 25, 0.5);
+}
+#dash .dash-unitcol {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 5px;
+  padding-bottom: 2px;
+  min-width: 34px;
+}
+#dash .dash-unit {
+  font-size: 9px;
+  letter-spacing: 0.2em;
+  color: #dff4ff;
+}
+#dash .dash-lev {
+  font-weight: 700;
+  font-size: 9px;
+  letter-spacing: 0.04em;
+  color: #ffcf5a;
+  border: 1px solid rgba(255, 207, 90, 0.75);
+  border-radius: 999px;
+  padding: 2px 6px;
+}
+#dash .dash-drift {
+  display: flex;
+  gap: 3px;
+  transform: skewX(-20deg);
+}
+#dash .dash-drift i {
+  flex: 1;
+  height: 4px;
+  border-radius: 1px;
+  background: rgba(255, 255, 255, 0.24);
+}
+#dash .dash-drift i.on {
+  background: var(--a);
+  box-shadow: 0 0 6px rgba(var(--a-rgb), 0.9);
+}
+#dash .dash-drift[data-state='ready'] i.on,
+#dash .dash-drift[data-state='active'] i.on {
+  background: #ffcf5a;
+  box-shadow: 0 0 7px rgba(255, 207, 90, 0.95);
+}
+#dash .dash-drift[data-state='active'] {
+  animation: dashPulse 0.3s ease-in-out infinite alternate;
+}
+#dash .dash-boost {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  flex: none;
+}
+#dash .dash-boost svg {
+  width: 42px;
+  height: 42px;
+  overflow: visible;
+}
+#dash .dash-ring-bg {
+  fill: rgba(255, 255, 255, 0.06);
+  stroke: rgba(255, 255, 255, 0.22);
+  stroke-width: 2.5;
+}
+#dash .dash-ring {
+  fill: none;
+  stroke: var(--a);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+}
+#dash .dash-bolt {
+  fill: rgba(255, 255, 255, 0.6);
+}
+#dash .dash-boost-label {
+  font-weight: 700;
+  font-size: 8px;
+  letter-spacing: 0.2em;
+  color: #dff4ff;
+  min-width: 3.8em;
+  text-align: center;
+}
+#dash .dash-boost.ready .dash-ring {
+  stroke: #ffcf5a;
+}
+#dash .dash-boost.ready .dash-bolt {
+  fill: #ffcf5a;
+}
+#dash .dash-boost.ready .dash-boost-label {
+  color: #ffcf5a;
+}
+#dash .dash-boost.ready svg {
+  filter: drop-shadow(0 0 6px rgba(255, 207, 90, 0.7));
+}
+#dash .dash-boost.fired svg {
+  animation: dashFire 0.55s ease-out;
+}
+/* On touch the BOOST button itself lights when it is ready. */
+body.touch-ui #dash .dash-boost {
+  display: none;
+}
+
+/* ---- gaps left for the item slot (Cockpit) and the pause button (Visor), which are buttons of their own */
+#dash .dash-slot {
+  flex: none;
+  display: none;
+}
+#dash[data-layout='cockpit'] .dash-item-slot {
+  display: block;
+  width: 54px;
+  height: 54px;
+}
+#dash[data-layout='cockpit'][data-items='0'] .dash-item-slot {
+  display: none;
+}
+#dash[data-layout='visor'] .dash-pause-slot {
+  display: block;
+  width: 44px;
+  height: 44px;
+}
+body.online-race #dash .dash-pause-slot {
+  display: none;
+}
+body.touch-ui #dash[data-layout='visor'] .dash-look-slot {
+  display: block;
+  width: 44px;
+  height: 44px;
+}
+
+/* ---- what is acting on the kart */
+#dash .dash-chip {
+  position: absolute;
+  left: 22px;
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  background: rgba(8, 22, 40, min(0.9, calc(var(--tint) + 0.3)));
+  font-weight: 700;
+  font-size: 11px;
+  letter-spacing: 0.16em;
+}
+#dash[data-blur='1'] .dash-chip {
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+}
+#dash[data-layout='cockpit'] .dash-chip {
+  bottom: calc(100% + 8px);
+}
+#dash[data-layout='visor'] .dash-chip {
+  top: calc(100% + 8px);
+  left: 14px;
+}
+#dash .dash-chip.hit {
+  color: #ffb9ab;
+  border-color: rgba(255, 160, 140, 0.85);
+  box-shadow: 0 0 12px rgba(255, 120, 100, 0.35);
+}
+#dash .dash-chip.good {
+  color: #8dffcb;
+  border-color: rgba(141, 255, 203, 0.85);
+  box-shadow: 0 0 12px rgba(80, 255, 180, 0.3);
+}
+#dash .dash-chip i {
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: #fff;
+}
+#dash .dash-chip i:empty {
+  display: none;
+}
+
+/* ---- the Visor is drawn smaller */
+#dash[data-layout='visor'] .dash-place {
+  gap: 3px;
+}
+#dash[data-layout='visor'] .dash-place-n {
+  font-size: 36px;
+}
+#dash[data-layout='visor'] .dash-ord {
+  gap: 4px;
+  padding-top: 2px;
+}
+#dash[data-layout='visor'] .dash-ord-s {
+  font-size: 12px;
+}
+#dash[data-layout='visor'] .dash-timing {
+  min-width: 86px;
+}
+#dash[data-layout='visor'] .dash-lap {
+  gap: 6px;
+}
+#dash[data-layout='visor'] .dash-lap-n {
+  letter-spacing: 0.12em;
+}
+#dash[data-layout='visor'] .dash-pips {
+  gap: 2px;
+  min-width: 24px;
+}
+#dash[data-layout='visor'] .dash-clock {
+  font-size: 18px;
+}
+#dash[data-layout='visor'][data-wide='0'] .dash-delta {
+  display: none;
+}
+#dash[data-layout='visor'] .dash-gap {
+  font-size: 10px;
+  gap: 5px;
+}
+#dash[data-layout='visor'] .dash-speedbox {
+  gap: 6px;
+  min-width: 100px;
+}
+#dash[data-layout='visor'] .dash-speedrow {
+  gap: 6px;
+}
+#dash[data-layout='visor'] .dash-speed {
+  font-size: 32px;
+}
+#dash[data-layout='visor'] .dash-unitcol {
+  gap: 4px;
+  padding-bottom: 1px;
+  min-width: 30px;
+}
+#dash[data-layout='visor'] .dash-unit,
+#dash[data-layout='visor'] .dash-lev {
+  font-size: 8px;
+}
+#dash[data-layout='visor'] .dash-lev {
+  padding: 1px 5px;
+}
+#dash[data-layout='visor'] .dash-drift i {
+  height: 3px;
+}
+#dash[data-layout='visor'] .dash-boost {
+  gap: 3px;
+}
+#dash[data-layout='visor'] .dash-boost svg {
+  width: 32px;
+  height: 32px;
+}
+#dash[data-layout='visor'] .dash-boost-label {
+  font-size: 7px;
+}
+#dash[data-layout='visor'] .dash-dot.me {
+  width: 16px;
+  height: 16px;
+  margin-left: -8px;
+}
+#dash[data-layout='visor'] .dash-dot:not(.me) {
+  width: 9px;
+  height: 9px;
+  margin-left: -4.5px;
+}
+
+@keyframes dashWarn {
+  from {
+    opacity: 0.55;
+    transform: scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+}
+@keyframes dashFlash {
+  from {
+    opacity: 0.45;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes dashPulse {
+  from {
+    opacity: 0.7;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes dashFire {
+  0% {
+    transform: scale(1.35);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #dash .dash-threat,
+  #dash.final .dash-flash,
+  #dash .dash-drift[data-state='active'],
+  #dash .dash-boost.fired svg {
+    animation: none;
+  }
+}
+
+/* ---- the buttons that sit with the dashboard, in the same glass */
+#app #item-slot {
+  border-radius: 17px;
+  background: rgba(8, 22, 40, 0.38);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.6),
+    inset 0 1px 0 rgba(255, 255, 255, 0.45),
+    0 0 14px rgba(94, 242, 255, 0.25);
+}
+#app #item-slot img {
+  border-radius: 17px;
+}
+#app #item-slot.gold {
+  box-shadow:
+    inset 0 0 0 1.5px #ffcf3a,
+    0 0 18px 4px #ffcf3a99;
+}
+#app #item-slot .item-key {
+  right: -6px;
+  top: -6px;
+  font:
+    700 10px/1 'SuiKart Dash',
+    system-ui,
+    Arial,
+    sans-serif;
+  border-radius: 6px;
+  padding: 2px 5px;
+  background: rgba(255, 255, 255, 0.94);
+  color: #06182a;
+}
+#app #item-slot .item-name {
+  font:
+    600 10px/1 'SuiKart Dash',
+    system-ui,
+    Arial,
+    sans-serif;
+  letter-spacing: 0.14em;
+}
+#app #item-slot .item-charge {
+  border-radius: 23px;
+}
+/* Cockpit: the slot sits in the gap at the end of the right wing; its name reads above the glass. */
+body.dash-cockpit #app #item-slot {
+  left: var(--dash-item-x, auto);
+  top: var(--dash-item-y, auto);
+  right: auto;
+  bottom: auto;
+  width: var(--dash-item-s, 54px);
+  height: var(--dash-item-s, 54px);
+}
+body.dash-cockpit #app #item-slot .item-name {
+  top: auto;
+  bottom: calc(100% + 20px);
+}
+html body #pause-btn {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4);
+  color: #fff;
+}
+/* Visor: pause sits in the gap at the end of the right pod, and the sound button drops below the rail. */
+html body.dash-visor #pause-btn {
+  left: var(--dash-pause-x, auto);
+  top: var(--dash-pause-y, 12px);
+  width: var(--dash-pause-s, 44px);
+  height: var(--dash-pause-s, 44px);
+  transform: none;
+}
+#look-btn {
+  display: none;
+  place-items: center;
+  position: fixed;
+  z-index: 6;
+  padding: 0;
+  margin: 0;
+  border-radius: 50%;
+  left: var(--dash-look-x, auto);
+  top: var(--dash-look-y, 12px);
+  width: var(--dash-look-s, 44px);
+  height: var(--dash-look-s, 44px);
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4);
+  color: #fff;
+  touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+html body.touch-ui.dash-visor:not(.in-menu):not(.in-results) #look-btn {
+  display: grid;
+}
+html body #look-btn svg {
+  width: 58%;
+  height: 58%;
+}
+html body #look-btn.held {
+  background: rgba(94, 242, 255, 0.4);
+  border-color: #bff8ff;
+}
+html body.dash-visor #audio-ui {
+  top: calc(var(--dash-rail-bottom, 34px) + 6px);
+}

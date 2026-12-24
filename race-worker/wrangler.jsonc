@@ -1,0 +1,53 @@
+{
+  // SuiKart race server on Cloudflare: one Durable Object per race room.
+  // This is a separate Worker from the game site (`suikart`, repo root wrangler.jsonc).
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "suikart-race",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-10-01",
+  // The room logic is shared with the Node server (server/src), which uses node:crypto and node:path.
+  "compatibility_flags": ["nodejs_compat"],
+  "durable_objects": {
+    "bindings": [
+      { "name": "RACE_ROOM", "class_name": "RaceRoomDO" },
+      // One object for the whole server: sign-in, the list of waiting games, create a game.
+      { "name": "LOBBY_DIRECTORY", "class_name": "LobbyDirectoryDO" },
+      { "name": "BADGE_LEDGER", "class_name": "BadgeLedger" },
+    ],
+  },
+  "migrations": [
+    { "tag": "v1", "new_sqlite_classes": ["RaceRoomDO"] },
+    { "tag": "v2", "new_sqlite_classes": ["LobbyDirectoryDO"] },
+    { "tag": "v3", "new_sqlite_classes": ["BadgeLedger"] },
+  ],
+  "observability": { "enabled": true },
+  "vars": {
+    // Shown in the wallet sign-in message; must match what the game client displays.
+    "SUIKART_AUTH_DOMAIN": "suikart.tapdrop.link",
+    // Comma list of browser Origins allowed to connect (the game's site). Empty = any. A request with no Origin
+    // (not a browser page) is let through either way.
+    "SUIKART_ALLOWED_ORIGINS": "https://suikart.tapdrop.link,https://suikart.tapdroponsui.workers.dev",
+    // Proof build only ("1"): lets a room's track be chosen with ?track= and serves GET /room/<id>/log.
+    // Off for real players; `npm run proof` turns it on for its local run.
+    "SUIKART_PROOF": "0",
+    // Reg Ledger, the race commentator (docs/COMMENTATOR.md): "on" or "off". The game stays silent until his clips are
+    // in its build, so this can be on before they ship. SUIKART_REG_MOOD (larrikin, knackered or nerd) would pin his
+    // mood; unset, the UTC day picks it.
+    "SUIKART_COMMENTATOR": "on",
+    // Sui endpoint used to verify social (zkLogin) sign-ins. The worker maps the fullnode URL to the GraphQL endpoint.
+    "SUIKART_RPC_URL": "https://fullnode.mainnet.sui.io:443",
+    "SUIKART_SUI_NETWORK": "mainnet",
+    "SHINAMI_REGION": "us1",
+    "BADGE_REGISTRY_ID": "0x1117ba86673adfadd30820d85ad4daa59dab80bb53763e505d245840c1f65bd0",
+    "BADGE_PUBKEY": "757af13ca9fba7e5d372b2d691742a554223870cc31baa851eef15424085aca8",
+    "SPONSORSHIP_ENABLED": "1",
+    "SPONSOR_MAX_GAS_BUDGET_MIST": "15000000",
+    "SPONSOR_WALLET_LIMIT_MIST": "180000000",
+    "SPONSOR_DAILY_LIMIT_MIST": "150000000",
+    "SPONSOR_TOTAL_LIMIT_MIST": "600000000",
+    "SPONSOR_MIN_FUND_BALANCE_MIST": "500000000",
+    // How long a waiting room with 2 or more people in counts down before the race starts by itself, in ms: 10 minutes
+    // the host's START still start it at once.
+    "SUIKART_FILL_COUNTDOWN_MS": "600000",
+  },
+}

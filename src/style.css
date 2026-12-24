@@ -1,0 +1,1969 @@
+* {
+  box-sizing: border-box;
+}
+html,
+body,
+#app {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  font-family: system-ui, Arial, sans-serif;
+  background: #0c3148;
+  color: #fff;
+}
+canvas {
+  display: block;
+  touch-action: none;
+}
+#menu {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: #031f31b8;
+  z-index: 5;
+}
+#panel {
+  width: min(92vw, 430px);
+  border: 2px solid #b7fff2;
+  background: #103e57f4;
+  border-radius: 24px;
+  padding: 27px;
+  text-align: center;
+  box-shadow: 0 14px 50px #08273499;
+}
+#panel h1 {
+  font-size: 42px;
+  margin: 3px 0 10px;
+  color: #ffdc62;
+}
+#panel p {
+  line-height: 1.5;
+}
+button {
+  touch-action: manipulation;
+  cursor: pointer;
+  border: 0;
+  color: white;
+  font-weight: 900;
+  background: #167fb3;
+  padding: 15px 20px;
+  border-radius: 13px;
+  font-size: 17px;
+}
+button.primary {
+  background: #f5ad33;
+  color: #203449;
+  width: 100%;
+  margin-top: 15px;
+}
+button.selected {
+  background: #2ecc9d;
+  color: #092b36;
+}
+@media (max-height: 420px) {
+  #panel {
+    padding: 12px;
+  }
+  #panel h1 {
+    font-size: 27px;
+  }
+  #panel p {
+    margin: 5px;
+  }
+}
+
+#panel {
+  width: min(94vw, 590px);
+  max-height: 94vh;
+  overflow-y: auto;
+  padding: 18px 22px;
+}
+#panel h1 {
+  font-size: clamp(26px, 5vw, 38px);
+  margin: 0 0 5px;
+}
+#kart-select h3 {
+  margin: 8px 0;
+}
+#kart-options {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+.kart-choice {
+  font-size: 12px;
+  line-height: 1.25;
+  min-height: 45px;
+  padding: 8px 5px;
+  background: #184a64;
+  border: 2px solid transparent;
+  border-bottom: 5px solid var(--kart-color);
+}
+.kart-choice.selected {
+  border-color: #fff;
+  background: #146c6c;
+}
+#kart-details {
+  background: #0a2c40;
+  border-radius: 12px;
+  padding: 10px;
+  margin-top: 8px;
+  font-size: 12px;
+  line-height: 1.35;
+}
+#kart-details strong {
+  font-size: 17px;
+  color: #ffe089;
+}
+#kart-details p {
+  margin: 4px 0 8px;
+}
+.kart-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3px 12px;
+}
+.stat-line {
+  display: grid;
+  grid-template-columns: 76px 1fr 13px;
+  align-items: center;
+  gap: 4px;
+  text-align: left;
+}
+.stat-line meter {
+  width: 100%;
+  height: 11px;
+  accent-color: #63edc8;
+}
+#intro {
+  margin: 5px 0;
+}
+@media (max-height: 490px) {
+  #panel {
+    padding: 9px 12px;
+  }
+  #kart-options {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+  .kart-choice {
+    font-size: 9px;
+    padding: 4px 2px;
+    min-height: 36px;
+  }
+  #kart-details p {
+    display: none;
+  }
+  .kart-stats {
+    gap: 0 10px;
+  }
+}
+
+#kart-preview {
+  width: 100%;
+  height: 285px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  background: #102d45;
+  border: 1px solid #5c97ad;
+  border-radius: 12px;
+  margin: 6px auto;
+  overflow: hidden;
+}
+#kart-preview canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+#kart-preview-loading {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #b9f7ef;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.035em;
+  background: #102d45;
+}
+#kart-preview-loading[hidden] {
+  display: none;
+}
+#kart-load-status {
+  margin: 3px 0 8px;
+  text-align: center;
+  font-size: 12px;
+  color: #befff3;
+}
+#kart-load-status[hidden] {
+  display: none;
+}
+#kart-load-status.load-error {
+  color: #ffcf9f;
+  /* tapping it asks for the karts again (src/main.ts, loadStarters) */
+  cursor: pointer;
+}
+#start:disabled {
+  opacity: 0.55;
+  cursor: wait;
+  filter: saturate(0.5);
+}
+@media (max-height: 490px) {
+  #kart-preview {
+    height: 150px;
+  }
+  #panel {
+    max-height: 95vh;
+  }
+}
+
+/* Showroom-grade selection treatment: warm highlights over deep lagoon glass. */
+#menu {
+  background: radial-gradient(ellipse at 50% 10%, #134967aa, #031523e8 80%);
+  backdrop-filter: blur(7px);
+}
+#panel {
+  border: 1px solid #85f6ecc5;
+  background: linear-gradient(155deg, #205b73f7, #0c273af7 64%, #0b2433f8);
+  box-shadow:
+    0 24px 70px #001522cf,
+    inset 0 1px #d6ffff38;
+}
+#panel h1 {
+  letter-spacing: 0.045em;
+  text-shadow:
+    0 3px 0 #a86026,
+    0 6px 16px #0006;
+}
+#kart-select h3 {
+  color: #dcfff9;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  font-size: 12px;
+}
+#kart-preview {
+  height: clamp(265px, 36vh, 340px);
+  background: radial-gradient(ellipse at 50% 45%, #30728a, #102d45 72%);
+  border: 1px solid #8bffe7a6;
+  box-shadow: inset 0 0 28px #071f32;
+}
+#kart-options {
+  gap: 8px;
+}
+.kart-choice {
+  position: relative;
+  border-radius: 12px 12px 9px 9px;
+  background: linear-gradient(165deg, #2b647b, #103446);
+  box-shadow:
+    inset 0 1px #fff3,
+    0 3px 0 #071c27;
+  transition:
+    transform 0.15s,
+    border-color 0.15s;
+}
+.kart-choice:hover {
+  transform: translateY(-2px);
+  border-color: #bafef0;
+}
+.kart-choice.selected {
+  background: linear-gradient(150deg, #2e9e9b, #126167);
+  box-shadow:
+    0 0 0 1px #eafffd,
+    0 0 18px #42efca55;
+  transform: translateY(-1px);
+}
+#kart-details {
+  background: linear-gradient(120deg, #0c3448ee, #123e53d9);
+  border: 1px solid #66bdc45c;
+}
+#kart-details strong {
+  letter-spacing: 0.03em;
+  text-shadow: 0 1px 8px #0009;
+}
+.stat-line meter::-webkit-meter-bar {
+  background: #062c3b;
+  border: none;
+  border-radius: 5px;
+}
+.stat-line meter::-webkit-meter-optimum-value {
+  background: linear-gradient(90deg, #39ceb4, #ffe483);
+  border-radius: 5px;
+}
+#start.primary {
+  background: linear-gradient(180deg, #ffe695, #ffae39);
+  color: #24374b;
+  box-shadow:
+    0 4px 0 #9b5726,
+    0 7px 20px #0006;
+  text-shadow: 0 1px #fff8;
+}
+@media (max-height: 490px) {
+  #kart-preview {
+    height: clamp(140px, 34vh, 190px);
+  }
+  #panel {
+    padding: 8px 12px;
+  }
+  #kart-options {
+    gap: 4px;
+  }
+  #kart-details {
+    padding: 6px;
+  }
+}
+
+/* Keep the enlarged showroom practical on shorter laptop screens. */
+@media (min-height: 491px) and (max-height: 700px) {
+  #kart-preview {
+    height: clamp(215px, 34vh, 275px);
+  }
+}
+
+/* Race setup remains vertically stacked on desktop and portrait devices. */
+#race-settings {
+  margin: 8px 0 0;
+}
+#race-settings > span {
+  display: block;
+  margin: 0 0 6px;
+  font-size: 14px;
+}
+.difficulty-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+}
+#control-help {
+  font-size: 12px;
+  opacity: 0.8;
+}
+
+/* Landscape phones: true one-screen showroom, NOT a tall scrolled modal.
+   The entire preview/selector occupies the flexible middle row; difficulty
+   and Start Race stay fixed in the bottom row. */
+@media (orientation: landscape) and (max-height: 560px) and (max-width: 1100px) {
+  #menu {
+    padding: calc(5px + env(safe-area-inset-top)) calc(7px + env(safe-area-inset-right))
+      calc(5px + env(safe-area-inset-bottom)) calc(7px + env(safe-area-inset-left));
+    place-items: stretch;
+  }
+  #panel {
+    width: 100%;
+    height: 100%;
+    max-height: 100%;
+    max-width: none;
+    overflow: hidden;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(145px, 27%);
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    gap: 5px 10px;
+    padding: 6px 11px 8px;
+    border-radius: 13px;
+  }
+  #panel h1 {
+    grid-column: 1/-1;
+    font-size: clamp(18px, 5vh, 26px);
+    line-height: 1.05;
+    margin: 0;
+  }
+  #intro,
+  #control-help {
+    display: none;
+  }
+  #kart-select {
+    grid-column: 1/-1;
+    min-height: 0;
+    min-width: 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1.24fr) minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr) auto;
+    gap: 5px 9px;
+  }
+  #kart-select h3 {
+    display: none;
+  }
+  #kart-preview {
+    grid-column: 1;
+    grid-row: 1/3;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    margin: 0;
+    border-radius: 9px;
+  }
+  #kart-options {
+    grid-column: 2;
+    grid-row: 1;
+    min-height: 0;
+    min-width: 0;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-rows: repeat(3, minmax(0, 1fr));
+    gap: 5px;
+    align-content: stretch;
+  }
+  .kart-choice {
+    min-width: 0;
+    min-height: 0;
+    padding: 2px 4px;
+    border-bottom-width: 3px;
+    border-radius: 7px;
+    line-height: 1.05;
+    font-size: clamp(10px, 2.7vh, 13px);
+    overflow-wrap: break-word;
+  }
+  #kart-details {
+    grid-column: 2;
+    grid-row: 2;
+    min-width: 0;
+    min-height: 0;
+    margin: 0;
+    padding: 5px 7px;
+    overflow: hidden;
+    border-radius: 8px;
+    font-size: 10px;
+    line-height: 1.13;
+  }
+  #kart-details strong {
+    font-size: clamp(12px, 2.8vh, 15px);
+  }
+  #kart-details p {
+    display: none;
+  }
+  .kart-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2px 8px;
+    margin-top: 3px;
+  }
+  .stat-line {
+    min-width: 0;
+    grid-template-columns: minmax(0, 1fr) minmax(22px, 42px) 11px;
+    gap: 3px;
+    font-size: 10px;
+  }
+  .stat-line meter {
+    height: 8px;
+  }
+  #kart-load-status {
+    grid-column: 1;
+    grid-row: 2;
+    align-self: end;
+    justify-self: center;
+    z-index: 2;
+    max-width: 95%;
+    margin: 0 0 5px;
+    padding: 3px 6px;
+    border-radius: 5px;
+    background: #103448e0;
+    font-size: 10px;
+    pointer-events: none;
+  }
+  #race-settings {
+    grid-column: 1;
+    grid-row: 3;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 0;
+    margin: 0;
+    gap: 10px;
+  }
+  #race-settings > span {
+    display: inline;
+    margin: 0;
+    font-size: clamp(10px, 2.7vh, 13px);
+    white-space: nowrap;
+  }
+  .difficulty-buttons {
+    gap: 6px;
+  }
+  .difficulty-buttons button {
+    min-height: 34px;
+    padding: 5px 14px;
+    font-size: clamp(11px, 2.9vh, 14px);
+    border-radius: 7px;
+  }
+  #start.primary {
+    grid-column: 2;
+    grid-row: 3;
+    align-self: stretch;
+    min-height: 34px;
+    width: 100%;
+    margin: 0;
+    padding: 5px 10px;
+    border-radius: 8px;
+    font-size: clamp(12px, 3.2vh, 16px);
+  }
+}
+/* Very short landscape screens: keep all six choices and the start button
+   visible, prioritizing controls over the supporting stat breakdown. */
+@media (orientation: landscape) and (max-height: 330px) and (max-width: 1100px) {
+  #panel {
+    padding: 4px 8px;
+    gap: 3px 7px;
+  }
+  #kart-select {
+    gap: 3px 7px;
+  }
+  #kart-options {
+    gap: 3px;
+  }
+  .kart-choice {
+    font-size: 10px;
+  }
+  #kart-details {
+    padding: 3px 5px;
+  }
+  #kart-details strong {
+    font-size: 11px;
+  }
+  .stat-line {
+    font-size: 9px;
+  }
+  #race-settings {
+    gap: 5px;
+  }
+  .difficulty-buttons button {
+    min-height: 30px;
+    padding: 4px 10px;
+  }
+  #start.primary {
+    min-height: 30px;
+  }
+}
+
+@media (orientation: landscape) and (max-height: 560px) and (max-width: 1100px) {
+  #race-settings {
+    gap: 6px;
+    justify-content: space-evenly;
+  }
+}
+@media (orientation: landscape) and (max-height: 330px) and (max-width: 1100px) {
+  #race-settings > span {
+    display: none;
+  }
+}
+
+/* Touch controls: see src/input/touchUi.css. */
+
+/* ── Official SuiKart showroom UI / 2026 water-glass visual system ───────
+   Inspired by the approved black/electric-blue chrome concept. This section
+   intentionally styles only #menu descendants. Racing HUD/world untouched. */
+#menu {
+  --sk-deep: #01050d;
+  --sk-navy: #041327;
+  --sk-cyan: #19ddff;
+  --sk-ice: #e5f9ff;
+  --sk-blue: #087be9;
+  background:
+    radial-gradient(ellipse at 50% -18%, #07508a75 0%, transparent 48%),
+    radial-gradient(ellipse at 48% 118%, #0636615c 0%, transparent 52%), #000308;
+  backdrop-filter: blur(12px);
+}
+#menu::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.2;
+  background: repeating-conic-gradient(from 45deg, #1264a5 0% 25%, #04152f 0% 50%) 0 0/46px 46px;
+  -webkit-mask-image: linear-gradient(90deg, #000 0, transparent 16%, transparent 84%, #000 100%);
+  mask-image: linear-gradient(90deg, #000 0, transparent 16%, transparent 84%, #000 100%);
+}
+#panel {
+  position: relative;
+  isolation: isolate;
+  width: min(96vw, 790px);
+  max-height: 96dvh;
+  padding: 15px clamp(12px, 2.5vw, 26px) 20px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #1774a7 #030b16;
+  border: 2px solid #19bff2;
+  border-radius: 22px;
+  text-align: center;
+  color: #edfaff;
+  background:
+    radial-gradient(ellipse at 50% 1%, #0e4c7991 0%, transparent 37%),
+    linear-gradient(180deg, #010a18f9 0%, #020d1dfb 45%, #010612 100%);
+  box-shadow:
+    0 0 0 2px #061b36,
+    0 0 0 4px #46dcff55,
+    0 0 32px #008cff7c,
+    0 20px 60px #000e,
+    inset 0 0 0 3px #003c77,
+    inset 0 0 22px #119bff59;
+}
+#panel > * {
+  position: relative;
+  z-index: 1;
+}
+#panel::before {
+  content: '';
+  position: absolute;
+  inset: 4px;
+  border-radius: 17px;
+  pointer-events: none;
+  z-index: 0;
+  background:
+    radial-gradient(circle at 4% 19%, #defbff 0 2px, #03bfffaa 3px 6px, transparent 7px),
+    radial-gradient(circle at 91% 12%, #d8ffff 0 2px, #06a7f99a 3px 7px, transparent 8px),
+    radial-gradient(circle at 6% 73%, #c5faff 0 2px, #158eebba 3px 5px, transparent 6px),
+    radial-gradient(circle at 96% 75%, #dfffff 0 2px, #1888e6bb 3px 7px, transparent 8px),
+    radial-gradient(ellipse at 47% 101%, #0792fd51 0%, transparent 32%);
+  box-shadow: inset 0 1px 0 #c2fcff9c;
+  opacity: 0.9;
+}
+#panel::after {
+  content: '';
+  position: absolute;
+  inset: 6px;
+  z-index: 0;
+  pointer-events: none;
+  background: repeating-conic-gradient(#20b5ff 0 25%, #06224d 0 50%) 50% 50%/42px 42px;
+  -webkit-mask-image: linear-gradient(90deg, #0004 0%, transparent 25%, transparent 75%, #0004 100%);
+  mask-image: linear-gradient(90deg, #0004 0%, transparent 25%, transparent 75%, #0004 100%);
+  opacity: 0.27;
+}
+#panel h1#brand-title {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.08em;
+  margin: -4px auto -3px;
+  font-size: clamp(42px, 7.6vw, 73px);
+  line-height: 1.16;
+  font-weight: 1000;
+  letter-spacing: -0.065em;
+  text-transform: none;
+  color: #eafaff;
+  text-shadow:
+    0 -1px #fff,
+    0 2px 1px #47d6ff,
+    0 4px #0069a3,
+    0 5px 14px #00bfff,
+    0 10px 24px #0087ff96;
+}
+#brand-title .brand-flag {
+  font-size: 0.42em;
+  line-height: 1;
+  transform: rotate(-13deg);
+  margin-right: 0.22em;
+  filter: drop-shadow(0 0 9px #0ae9ff);
+}
+#brand-title .brand-wordmark {
+  display: inline-block;
+  padding-right: 0.06em;
+  background: linear-gradient(180deg, #fff 8%, #d6f8ff 29%, #52d5ff 44%, #0877d5 62%, #ebfdff 86%, #0baeff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 0 8px #007afa);
+}
+#intro {
+  margin: 6px auto 13px;
+  color: #ddf6ff;
+  font-size: clamp(13px, 1.9vw, 17px);
+  line-height: 1.36;
+  text-shadow: 0 0 7px #0b4b83;
+}
+#intro::first-line {
+  font-weight: 900;
+  font-size: 1.38em;
+  color: #c5ebff;
+  text-shadow: 0 0 13px #1bbcff5e;
+}
+#intro strong {
+  color: #dbf6ff;
+  font-size: 1.12em;
+}
+#kart-select h3 {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 13px;
+  margin: 5px 0 8px;
+  font-size: clamp(13px, 2.1vw, 19px);
+  color: #f0fcff;
+  letter-spacing: 0.055em;
+  font-weight: 950;
+  text-shadow: 0 0 13px #3cbcffc7;
+}
+#kart-select h3::before,
+#kart-select h3::after {
+  content: '';
+  height: 17px;
+  flex: 1 1 40px;
+  max-width: 120px;
+  background: repeating-conic-gradient(#2cacfd 0 25%, #001b43 0 50%) 0 0/23px 23px;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 80%);
+  mask-image: linear-gradient(90deg, transparent, #000 80%);
+}
+#kart-select h3::after {
+  transform: scaleX(-1);
+}
+#kart-preview {
+  position: relative;
+  width: 100%;
+  height: clamp(255px, 34vh, 390px);
+  margin: 5px auto 11px;
+  border: 2px solid #0ce5ff;
+  border-radius: 19px;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 50% 52%, #10528a89 0%, #03173093 45%, #000919 86%),
+    radial-gradient(circle at 13% 34%, #a3faff 0 2px, #15bfff4d 3px 6px, transparent 7px),
+    radial-gradient(circle at 89% 19%, #a3faff 0 2px, #15bfff4d 3px 6px, transparent 7px), #010918;
+  box-shadow:
+    0 0 0 4px #031f40,
+    0 0 0 6px #177ccd99,
+    0 0 21px #0ac6ffb9,
+    inset 0 0 32px #09b8ff7d;
+}
+#kart-preview::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background:
+    radial-gradient(circle at 5% 74%, #ceffff 0 2px, #03aaff80 3px 8px, transparent 10px),
+    radial-gradient(circle at 9% 64%, #baffff 0 1px, #0d87dc66 2px 5px, transparent 6px),
+    radial-gradient(circle at 95% 65%, #ecffff 0 2px, #1672ea66 3px 7px, transparent 9px),
+    radial-gradient(circle at 91% 31%, #a8eaff 0 1px, #268afc88 2px 5px, transparent 7px),
+    linear-gradient(0deg, #009dff4d 0, transparent 29%),
+    repeating-linear-gradient(100deg, #22ceff09 0 1px, transparent 1px 36px);
+}
+#kart-preview::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 17px;
+  pointer-events: none;
+  z-index: 3;
+  box-shadow:
+    inset 0 0 5px #eaffffcc,
+    inset 0 0 23px #14b9ffc7;
+}
+#kart-preview canvas {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+#kart-preview-loading {
+  z-index: 4;
+  background: #030d1df0;
+  color: #dafaff;
+}
+#kart-load-status {
+  color: #acefff;
+}
+#kart-load-status.load-error {
+  color: #ffbc8c;
+}
+#kart-options {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin: 7px 0 12px;
+}
+.kart-choice {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  min-width: 0;
+  min-height: 69px;
+  gap: 6px;
+  padding: 7px 10px;
+  overflow: hidden;
+  color: #e9faff;
+  font-size: clamp(11px, 1.7vw, 15px);
+  line-height: 1.17;
+  font-weight: 900;
+  border: 1.5px solid #10baf8;
+  border-bottom: 2px solid #24c7ff;
+  border-radius: 13px;
+  background: linear-gradient(160deg, #164c80ee 0%, #031329 45%, #032044 100%);
+  box-shadow:
+    inset 0 1px #e2faff9c,
+    inset 0 0 12px #00b6ff54,
+    0 0 8px #08aaff4d,
+    0 3px 0 #001021;
+  text-shadow: 0 1px 6px #034d94;
+  transition:
+    background 0.17s,
+    box-shadow 0.17s,
+    transform 0.17s;
+}
+.kart-choice .kart-icon {
+  display: block;
+  flex: none;
+  width: clamp(46px, 7.1vw, 82px);
+  height: 54px;
+  background: transparent center center / contain no-repeat;
+  filter: drop-shadow(0 0 5px #42dfff88) saturate(1.18);
+}
+.kart-choice .kart-icon:not(.kart-icon-loaded)::before {
+  content: '◈';
+  display: grid;
+  place-items: center;
+  height: 100%;
+  font-size: 36px;
+  color: #36c8ff;
+  text-shadow: 0 0 10px #08dfff;
+}
+.kart-choice .kart-label {
+  display: block;
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: normal;
+}
+.kart-choice:hover {
+  transform: translateY(-1px);
+  border-color: #acffff;
+  box-shadow:
+    inset 0 1px #fff,
+    0 0 15px #09cfffaa;
+}
+.kart-choice.selected,
+.kart-choice[aria-pressed='true'] {
+  color: #fff;
+  border-color: #b1ffff;
+  background: linear-gradient(175deg, #1bb4f1 0%, #087ad4 47%, #004a9a 100%);
+  box-shadow:
+    0 0 0 1px #d7ffff,
+    0 0 22px #09d4ff,
+    inset 0 0 16px #6ceeffaa,
+    inset 0 1px #fff;
+  transform: none;
+}
+.kart-choice.selected .kart-icon {
+  filter: drop-shadow(0 0 6px #fff7) saturate(1.2);
+}
+#kart-details {
+  margin: 2px 0 9px;
+  padding: 12px 18px;
+  border: 1.5px solid #10caff;
+  border-radius: 17px;
+  background: linear-gradient(165deg, #0b3859cc, #00101ff7 65%, #04294de9);
+  box-shadow:
+    inset 0 0 18px #0b98ea74,
+    0 0 11px #0c7fc66b;
+  line-height: 1.4;
+  font-size: clamp(12px, 1.6vw, 15px);
+}
+#kart-details strong {
+  color: #7be6ff;
+  font-size: clamp(19px, 2.5vw, 25px);
+  text-shadow: 0 0 10px #0878ff99;
+}
+#kart-details p {
+  margin: 6px 0 13px;
+  color: #dceefa;
+}
+.kart-stats {
+  gap: 5px 20px;
+}
+.stat-line {
+  grid-template-columns: minmax(78px, 1fr) minmax(48px, 1.2fr) 22px;
+  gap: 8px;
+}
+.stat-line meter {
+  height: 14px;
+  accent-color: #05dfff;
+}
+.stat-line b {
+  color: #f2fbff;
+  text-align: right;
+  font-size: 1.1em;
+}
+.stat-line meter::-webkit-meter-bar {
+  background: #001627;
+  border: 1px solid #008cdb;
+  border-radius: 8px;
+}
+.stat-line meter::-webkit-meter-optimum-value {
+  background: linear-gradient(180deg, #c4ffff, #12d9ff 45%, #048eee 100%);
+  border-radius: 8px;
+  box-shadow: 0 0 12px #2bf2ff;
+}
+#race-settings {
+  margin: 4px auto 0;
+}
+#race-settings > span {
+  display: block;
+  margin: 0 0 7px;
+  color: #e9f9ff;
+  font-size: clamp(14px, 2vw, 18px);
+  font-weight: 900;
+}
+#race-settings > span::before,
+#race-settings > span::after {
+  content: '';
+  display: inline-block;
+  width: min(8vw, 90px);
+  height: 1px;
+  margin: 0 16px 5px;
+  background: linear-gradient(90deg, transparent, #31c8ff);
+}
+#race-settings > span::after {
+  transform: scaleX(-1);
+}
+.difficulty-buttons button {
+  padding: 10px 28px;
+  min-height: 48px;
+  border-radius: 12px;
+  color: #effaff;
+  border: 1.5px solid #13bcff;
+  background: linear-gradient(180deg, #04558f, #001639);
+  box-shadow:
+    inset 0 2px #b4faff84,
+    0 0 12px #0489ff73;
+}
+.difficulty-buttons button.selected {
+  color: #001b31;
+  border-color: #e0ffff;
+  background: linear-gradient(180deg, #85ffff 0%, #14e4e9 45%, #00a4d8 100%);
+  box-shadow:
+    0 0 0 1px #09fbe0,
+    0 0 18px #0ffff0a2,
+    inset 0 1px #fff;
+}
+#start.primary {
+  position: relative;
+  min-height: 68px;
+  margin: 14px 0 6px;
+  padding: 12px 42px 12px 22px;
+  border: 2px solid #fff3ac;
+  border-radius: 16px;
+  color: #001733;
+  background: linear-gradient(175deg, #fff8bc 0%, #ffda47 24%, #ffac00 62%, #fff07a 100%);
+  box-shadow:
+    0 0 0 3px #905c09,
+    0 0 15px #ffca3f,
+    0 0 25px #d99003bb,
+    inset 0 2px #fff,
+    inset 0 -5px #d37b05;
+  font-size: clamp(22px, 3.5vw, 30px);
+  font-style: italic;
+  font-weight: 1000;
+  letter-spacing: -0.015em;
+  text-shadow: 0 1px #fff1a7;
+}
+#start.primary::after {
+  content: '❯';
+  display: inline-block;
+  margin-left: 12px;
+  font-style: normal;
+  font-size: 0.85em;
+}
+#start.primary:hover {
+  filter: brightness(1.08);
+}
+#start:disabled {
+  opacity: 0.58;
+  filter: saturate(0.5);
+}
+#control-help {
+  color: #96b7ce;
+  font-size: 11px !important;
+  margin: 8px 0 0;
+}
+
+@media (max-width: 600px) and (orientation: portrait) {
+  #panel {
+    width: 96vw;
+    padding: 9px 10px 12px;
+    border-radius: 15px;
+  }
+  #panel h1#brand-title {
+    font-size: clamp(38px, 10vw, 53px);
+  }
+  #intro {
+    font-size: 12px;
+    margin: 2px 0 9px;
+  }
+  #kart-select h3 {
+    margin: 3px 0 7px;
+    gap: 7px;
+  }
+  #kart-select h3::before,
+  #kart-select h3::after {
+    height: 12px;
+  }
+  #kart-preview {
+    height: clamp(195px, 30vh, 280px);
+    margin: 3px 0 9px;
+    border-radius: 11px;
+  }
+  #kart-options {
+    gap: 5px;
+    margin: 5px 0 7px;
+  }
+  .kart-choice {
+    min-height: 49px;
+    padding: 3px 3px;
+    gap: 2px;
+    font-size: 10px;
+    border-radius: 8px;
+  }
+  .kart-choice .kart-icon {
+    width: 35px;
+    height: 37px;
+  }
+  #kart-details {
+    padding: 7px 9px;
+    border-radius: 11px;
+    font-size: 11px;
+  }
+  #kart-details strong {
+    font-size: 16px;
+  }
+  #kart-details p {
+    margin: 3px 0 5px;
+    font-size: 10px;
+  }
+  .kart-stats {
+    gap: 3px 7px;
+  }
+  .stat-line {
+    grid-template-columns: minmax(45px, 1fr) minmax(20px, 1fr) 14px;
+    gap: 3px;
+    font-size: 9px;
+  }
+  .stat-line meter {
+    height: 9px;
+  }
+  #race-settings > span {
+    font-size: 12px;
+    margin-bottom: 4px;
+  }
+  #race-settings > span::before,
+  #race-settings > span::after {
+    width: 17px;
+    margin: 0 7px 3px;
+  }
+  .difficulty-buttons button {
+    min-height: 34px;
+    padding: 6px 20px;
+    font-size: 13px;
+  }
+  #start.primary {
+    min-height: 50px;
+    margin: 8px 0 0;
+    padding: 7px;
+    font-size: 20px;
+    border-radius: 10px;
+  }
+  #control-help {
+    display: none;
+  }
+}
+
+/* Landscape mobile: preserve the compact one-screen two-column layout.
+   Treat the reference as a STYLE, not a tall image forcing the user to scroll. */
+@media (orientation: landscape) and (max-height: 560px) and (max-width: 1100px) {
+  #menu {
+    padding: calc(4px + env(safe-area-inset-top)) calc(6px + env(safe-area-inset-right))
+      calc(4px + env(safe-area-inset-bottom)) calc(6px + env(safe-area-inset-left));
+  }
+  #panel {
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    max-height: 100%;
+    overflow: hidden;
+    padding: 4px 9px 6px;
+    border-radius: 12px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(155px, 29%);
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    gap: 4px 8px;
+  }
+  #panel h1#brand-title {
+    grid-column: 1/-1;
+    margin: 0;
+    font-size: clamp(19px, 5.5vh, 28px);
+    line-height: 1.05;
+  }
+  #intro,
+  #control-help {
+    display: none;
+  }
+  #kart-select {
+    grid-column: 1/-1;
+    min-height: 0;
+    min-width: 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1.22fr) minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr) auto;
+    gap: 4px 8px;
+  }
+  #kart-select h3 {
+    display: none;
+  }
+  #kart-preview {
+    grid-column: 1;
+    grid-row: 1/3;
+    height: 100%;
+    width: 100%;
+    min-height: 0;
+    margin: 0;
+    border-radius: 9px;
+  }
+  #kart-options {
+    grid-column: 2;
+    grid-row: 1;
+    display: grid;
+    min-width: 0;
+    min-height: 0;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: repeat(3, minmax(0, 1fr));
+    gap: 4px;
+    margin: 0;
+  }
+  .kart-choice {
+    display: flex;
+    min-width: 0;
+    min-height: 0;
+    padding: 2px 4px;
+    gap: 3px;
+    border-radius: 7px;
+    font-size: clamp(10px, 2.9vh, 12px);
+    overflow: hidden;
+  }
+  .kart-choice .kart-icon {
+    width: clamp(28px, 7.3vh, 47px);
+    height: clamp(27px, 8vh, 45px);
+  }
+  #kart-details {
+    grid-column: 2;
+    grid-row: 2;
+    min-width: 0;
+    min-height: 0;
+    margin: 0;
+    padding: 4px 7px;
+    border-radius: 8px;
+    overflow: hidden;
+    font-size: 10px;
+  }
+  #kart-details strong {
+    font-size: clamp(12px, 3vh, 16px);
+  }
+  #kart-details p {
+    display: none;
+  }
+  .kart-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2px 7px;
+    margin-top: 3px;
+  }
+  .stat-line {
+    display: grid;
+    min-width: 0;
+    grid-template-columns: minmax(0, 1fr) minmax(18px, 40px) 10px;
+    gap: 3px;
+    font-size: clamp(9px, 2.4vh, 11px);
+  }
+  .stat-line meter {
+    height: 8px;
+  }
+  #kart-load-status {
+    grid-column: 1;
+    grid-row: 2;
+    margin: 0;
+    z-index: 3;
+  }
+  #race-settings {
+    grid-column: 1;
+    grid-row: 3;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 0;
+    margin: 0;
+    gap: 5px;
+  }
+  #race-settings > span {
+    display: inline;
+    margin: 0;
+    font-size: clamp(10px, 2.8vh, 13px);
+  }
+  #race-settings > span::before,
+  #race-settings > span::after {
+    display: none;
+  }
+  .difficulty-buttons {
+    gap: 5px;
+  }
+  .difficulty-buttons button {
+    min-height: 32px;
+    padding: 4px 12px;
+    font-size: clamp(10px, 2.8vh, 13px);
+  }
+  #start.primary {
+    grid-column: 2;
+    grid-row: 3;
+    align-self: stretch;
+    width: 100%;
+    min-height: 33px;
+    margin: 0;
+    padding: 4px 5px;
+    font-size: clamp(13px, 3.2vh, 17px);
+    border-radius: 8px;
+    box-shadow:
+      0 0 9px #ffc12b91,
+      inset 0 1px #fff;
+  }
+  #start.primary::after {
+    margin-left: 6px;
+  }
+}
+@media (orientation: landscape) and (max-height: 330px) and (max-width: 1100px) {
+  #panel {
+    padding: 3px 7px;
+    gap: 3px 6px;
+  }
+  #panel h1#brand-title {
+    font-size: 18px;
+  }
+  .kart-choice {
+    font-size: 9px;
+  }
+  .kart-choice .kart-icon {
+    width: 28px;
+    height: 28px;
+  }
+  #race-settings > span {
+    display: none;
+  }
+  .difficulty-buttons button {
+    min-height: 27px;
+    padding: 3px 7px;
+  }
+  #start.primary {
+    min-height: 27px;
+  }
+}
+
+/* Official illustrated UI art: water-glass logo, bubbles and golden race CTA.
+   These are small local SVGs, not a static screenshot of the whole menu. */
+#panel h1#brand-title {
+  width: 100%;
+  height: clamp(91px, 12vw, 132px);
+  max-width: 680px;
+  display: block;
+  margin: -8px auto -4px;
+  line-height: 0;
+  text-shadow: none;
+  filter: none;
+}
+#brand-title img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 0 8px #0bafffc7);
+}
+#menu {
+  background:
+    url('/ui/water-droplets.svg') center center / 100% 100% no-repeat,
+    radial-gradient(ellipse at 50% -20%, #052850 0%, transparent 58%),
+    #000308;
+}
+#panel {
+  background:
+    url('/ui/water-droplets.svg') center center / 100% 100% no-repeat,
+    radial-gradient(ellipse at 50% 1%, #145394a0 0%, transparent 37%),
+    linear-gradient(180deg, #00040afc 0%, #020b1bfb 45%, #00040b 100%);
+}
+#panel::before {
+  background:
+    url('/ui/water-droplets.svg') center / 100% 100% no-repeat,
+    radial-gradient(ellipse at 47% 101%, #0792fd51 0%, transparent 32%);
+  opacity: 0.82;
+}
+#kart-preview {
+  background:
+    url('/ui/water-droplets.svg') center / 100% 100% no-repeat,
+    radial-gradient(ellipse at 50% 66%, #10528a89 0%, #03173093 45%, #000919 86%),
+    #010918;
+}
+#kart-preview::before {
+  background:
+    url('/ui/water-droplets.svg') center / 100% 100% no-repeat,
+    linear-gradient(0deg, #009dff29 0%, transparent 29%);
+  opacity: 0.9;
+}
+#kart-options .kart-choice {
+  background-image:
+    radial-gradient(circle at 8% 19%, #a7faffb2 0 1px, #23aeef84 2px 5px, transparent 6px),
+    radial-gradient(circle at 95% 74%, #d3faff99 0 1px, #12c1e244 2px 4px, transparent 5px),
+    linear-gradient(160deg, #164c80ee 0%, #031329 45%, #032044 100%);
+}
+#kart-options .kart-choice.selected,
+#kart-options .kart-choice[aria-pressed='true'] {
+  background-image:
+    radial-gradient(circle at 7% 18%, #eaffff 0 1px, #8befff88 2px 5px, transparent 6px),
+    linear-gradient(175deg, #08b9ec 0%, #0678cc 47%, #00448d 100%);
+}
+.kart-choice .kart-icon {
+  background-color: transparent;
+  filter: drop-shadow(0 0 5px #17caff) drop-shadow(0 0 2px #3ceaff);
+  background-size: contain;
+}
+.kart-choice .kart-icon-loaded {
+  opacity: 1;
+  filter: drop-shadow(0 0 4px #7beaff) drop-shadow(0 0 7px #15aaff);
+}
+#start.primary {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: clamp(74px, 8vw, 108px);
+  min-height: 74px;
+  max-width: 100%;
+  padding: 0;
+  margin: 11px auto 5px;
+  border: 0;
+  border-radius: 22px;
+  background: url('/ui/start-race-checkered.svg') center/100% 100% no-repeat;
+  box-shadow:
+    0 0 18px #ffae1590,
+    0 0 22px #eba30044;
+  color: transparent;
+  font-size: 0;
+  text-shadow: none;
+  user-select: none;
+  transition:
+    transform 0.12s,
+    filter 0.12s;
+}
+#start.primary::after {
+  display: none;
+}
+#start.primary:hover {
+  filter: brightness(1.08) saturate(1.1);
+  transform: translateY(-1px);
+}
+#start.primary:active {
+  transform: translateY(2px) scale(0.99);
+}
+#start.primary:focus-visible {
+  outline: 3px solid #d8fcff;
+  outline-offset: 3px;
+}
+#start.primary:disabled {
+  opacity: 0.55;
+  filter: saturate(0.5);
+  cursor: wait;
+}
+@media (max-width: 600px) and (orientation: portrait) {
+  #panel h1#brand-title {
+    height: clamp(69px, 17vw, 90px);
+    margin: -5px auto -2px;
+  }
+  #start.primary {
+    height: clamp(57px, 14vw, 83px);
+    min-height: 57px;
+    margin: 7px auto 0;
+  }
+  #kart-choice .kart-icon {
+    max-width: 50px;
+  }
+}
+/* Preserve the no-scroll landscape layout while making illustrated art legible. */
+@media (orientation: landscape) and (max-height: 560px) and (max-width: 1100px) {
+  #panel h1#brand-title {
+    grid-column: 1/-1;
+    height: clamp(38px, 9vh, 59px);
+    width: min(55vw, 410px);
+    margin: -2px auto;
+    max-width: none;
+    line-height: 0;
+  }
+  #kart-preview {
+    background-size:
+      100% 100%,
+      auto,
+      auto;
+  }
+  #kart-options .kart-choice .kart-icon {
+    width: clamp(39px, 9.6vh, 69px);
+    height: clamp(33px, 10vh, 56px);
+    flex: none;
+  }
+  #start.primary {
+    grid-column: 2;
+    grid-row: 3;
+    width: 100%;
+    height: 100%;
+    min-height: 32px;
+    padding: 0;
+    margin: 0;
+    border: 0;
+    border-radius: 9px;
+    box-shadow: 0 0 11px #ffae2380;
+    font-size: 0;
+  }
+}
+@media (orientation: landscape) and (max-height: 330px) and (max-width: 1100px) {
+  #panel h1#brand-title {
+    height: clamp(27px, 8.5vh, 37px);
+    width: min(44vw, 280px);
+  }
+  #kart-options .kart-choice .kart-icon {
+    width: 30px;
+    height: 26px;
+  }
+  #start.primary {
+    min-height: 27px;
+  }
+}
+
+/* Button label remains live text. After a race it correctly changes from
+   START RACE to RACE AGAIN without changing the illustrated gold frame. */
+#start.primary {
+  color: #042343;
+  font-family: system-ui, Arial, sans-serif;
+  font-size: clamp(21px, 3.3vw, 32px);
+  font-weight: 1000;
+  font-style: italic;
+  letter-spacing: -0.04em;
+  text-shadow:
+    0 1px #fff9b5,
+    0 2px 2px #a76b0a7c;
+}
+#start.primary::after {
+  display: inline-block;
+  content: '❯';
+  margin-left: 10px;
+  color: #08294b;
+  font-style: normal;
+  font-size: 0.88em;
+}
+@media (max-width: 600px) and (orientation: portrait) {
+  #start.primary {
+    font-size: clamp(18px, 4.9vw, 25px);
+  }
+  #start.primary::after {
+    margin-left: 7px;
+  }
+}
+@media (orientation: landscape) and (max-height: 560px) and (max-width: 1100px) {
+  #start.primary {
+    font-size: clamp(12px, 3.5vh, 19px);
+    letter-spacing: -0.03em;
+  }
+  #start.primary::after {
+    margin-left: 5px;
+  }
+}
+@media (orientation: landscape) and (max-height: 330px) and (max-width: 1100px) {
+  #start.primary {
+    font-size: clamp(10px, 3.3vh, 14px);
+  }
+}
+
+/* The actual approved water-filled 3D wordmark and REFRACTED DROPLETS.
+   No SVG bubble circles. These two WebP assets are installed as a small
+   binary art pack; CSS and gameplay remain independent of asset loading. */
+#panel h1#brand-title {
+  width: min(100%, 720px);
+  height: clamp(100px, 13.2vw, 158px);
+  margin: -12px auto -7px;
+  line-height: 0;
+}
+#brand-title img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  mix-blend-mode: screen; /* black image backdrop disappears into navy glass */
+  filter: drop-shadow(0 0 7px #05adff8c);
+}
+#menu {
+  background:
+    url('/ui/water-splash-frame.webp') center / 100% 100% no-repeat,
+    radial-gradient(ellipse at 50% -14%, #052954 0%, transparent 59%),
+    #000309;
+}
+#panel {
+  background:
+    url('/ui/water-splash-frame.webp') center center / 100% 100% no-repeat,
+    radial-gradient(ellipse at 50% 1%, #10509288 0%, transparent 36%),
+    linear-gradient(180deg, #00050dfb 0%, #020d20f9 54%, #00040b 100%);
+}
+/* Replace bubbly radial ornamentation with water splash edges and smaller
+   actual teardrop clusters, never a repeated grid of round circles. */
+#panel::before {
+  background: url('/ui/water-splash-frame.webp') center / 100% 100% no-repeat;
+  opacity: 0.55;
+}
+#kart-preview {
+  background:
+    url('/ui/water-splash-frame.webp') center center / 100% 100% no-repeat,
+    radial-gradient(ellipse at 50% 60%, #10528a89 0%, #03173093 48%, #000919 86%),
+    #010918;
+}
+#kart-preview::before {
+  background:
+    url('/ui/water-splash-frame.webp') center center / 100% 100% no-repeat,
+    linear-gradient(0deg, #009dff19 0%, transparent 29%);
+  opacity: 0.52;
+}
+#kart-options .kart-choice {
+  background-image: linear-gradient(160deg, #164c80ee 0%, #031329 45%, #032044 100%);
+}
+#kart-options .kart-choice.selected,
+#kart-options .kart-choice[aria-pressed='true'] {
+  background-image: linear-gradient(175deg, #08b9ec 0%, #0678cc 47%, #00448d 100%);
+}
+#kart-details {
+  background:
+    url('/ui/water-splash-frame.webp') center / 100% 100% no-repeat,
+    linear-gradient(165deg, #0b3859cc, #00101ff7 65%, #04294de9);
+}
+@media (max-width: 600px) and (orientation: portrait) {
+  #panel h1#brand-title {
+    height: clamp(79px, 22vw, 118px);
+    margin: -9px auto -6px;
+  }
+}
+@media (orientation: landscape) and (max-height: 560px) and (max-width: 1100px) {
+  #panel h1#brand-title {
+    grid-column: 1/-1;
+    width: min(65vw, 540px);
+    height: clamp(49px, 13vh, 80px);
+    max-width: none;
+    margin: -5px auto -3px;
+  }
+}
+@media (orientation: landscape) and (max-height: 330px) and (max-width: 1100px) {
+  #panel h1#brand-title {
+    width: min(55vw, 430px);
+    height: clamp(38px, 11vh, 54px);
+    margin: -5px auto -3px;
+  }
+}
+
+/* ── REFERENCE-MATCH FIX: restraint, sharp droplets, genuinely alpha wordmark ──
+   Previous full-bleed water-splash-frame was tiled by many nested surfaces,
+   creating a cluttered, blurry blue wallpaper and a black title rectangle.
+   Water ornaments now occur only in limited panel/viewer corners. */
+#menu {
+  background: radial-gradient(ellipse at 50% 5%, #052744 0%, #010c18 46%, #000207 100%);
+  backdrop-filter: blur(9px);
+}
+#menu::before {
+  content: none;
+}
+#panel {
+  width: min(94vw, 855px);
+  background:
+    radial-gradient(ellipse at 50% 0%, #0c396063 0%, transparent 45%),
+    linear-gradient(180deg, #020a17 0%, #020e1d 61%, #010611 100%);
+  border: 2px solid #12bfff;
+  box-shadow:
+    0 0 0 2px #031b2f,
+    0 0 0 4px #136a9c76,
+    0 0 23px #009fff6c,
+    0 20px 70px #000b,
+    inset 0 0 18px #047fc055;
+}
+#panel::before {
+  content: '';
+  inset: 7px;
+  opacity: 0.66;
+  background-image:
+    url('/ui/water-drop-detail.webp'), url('/ui/water-drop-detail.webp'), url('/ui/water-drop-detail.webp'),
+    url('/ui/water-drop-detail.webp');
+  background-position:
+    left 5px top 8px,
+    right 7px top 23px,
+    left 2px bottom 15px,
+    right 4px bottom 10px;
+  background-size:
+    74px 76px,
+    54px 56px,
+    57px 60px,
+    80px 83px;
+  background-repeat: no-repeat;
+  filter: drop-shadow(0 0 6px #037dff44);
+  pointer-events: none;
+}
+#panel::after {
+  content: none;
+}
+#panel h1#brand-title {
+  display: block;
+  width: min(97%, 720px);
+  height: clamp(94px, 12vw, 148px);
+  max-width: 720px;
+  overflow: visible;
+  margin: 0 auto 1px;
+  padding: 0;
+}
+#brand-title img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  mix-blend-mode: normal;
+  filter: drop-shadow(0 0 10px #00bfff6b);
+}
+#intro {
+  margin: 0 auto 13px;
+  color: #dceeff;
+  text-shadow: 0 0 8px #108ef744;
+}
+#kart-select h3 {
+  margin: 7px 0 12px;
+}
+#kart-preview {
+  background: radial-gradient(ellipse at 50% 65%, #06345d9a, #031528 58%, #000916 95%);
+  box-shadow:
+    0 0 0 2px #06233d,
+    0 0 0 4px #0b75be80,
+    0 0 15px #08bfff75,
+    inset 0 0 24px #0069b15b;
+}
+#kart-preview::before {
+  content: '';
+  background-image:
+    url('/ui/water-drop-detail.webp'), url('/ui/water-drop-detail.webp'),
+    linear-gradient(0deg, #006fb92b, transparent 28%);
+  background-size:
+    58px 60px,
+    55px 57px,
+    100% 100%;
+  background-position:
+    left 9px top 9px,
+    right 10px bottom 11px,
+    center;
+  background-repeat: no-repeat;
+  opacity: 0.53;
+  filter: none;
+}
+#kart-preview::after {
+  box-shadow:
+    inset 0 0 4px #b0edffd6,
+    inset 0 0 17px #028fe262;
+}
+#kart-options .kart-choice {
+  background-image: linear-gradient(165deg, #12416fed 0%, #03132b 45%, #041d3d 100%);
+}
+#kart-options .kart-choice.selected,
+#kart-options .kart-choice[aria-pressed='true'] {
+  background-image: linear-gradient(170deg, #16b9ee 0%, #066fbc 52%, #023366 100%);
+}
+#kart-details {
+  background: linear-gradient(130deg, #092c49ea, #031328f7 65%, #092746f0);
+  border-color: #0ecbffb8;
+  box-shadow:
+    inset 0 0 17px #0575be36,
+    0 0 7px #0b70ad5c;
+}
+#race-settings > span {
+  text-shadow: 0 0 7px #0ba2ed44;
+}
+#start.primary {
+  filter: saturate(1.04);
+}
+/* No scrolling or cut-off content on shorter landscape desktop displays. */
+@media (orientation: landscape) and (min-width: 1101px) and (max-height: 1030px),
+  (orientation: landscape) and (min-width: 700px) and (min-height: 561px) and (max-height: 1030px) {
+  #menu {
+    padding: 9px 14px;
+    place-items: center;
+  }
+  #panel {
+    width: min(94vw, 1120px);
+    height: min(97dvh, 950px);
+    max-height: 97dvh;
+    padding: 12px 20px 16px;
+    overflow: hidden;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(270px, 38%);
+    grid-template-rows: auto auto minmax(0, 1fr) auto;
+    gap: 7px 14px;
+  }
+  #panel h1#brand-title {
+    grid-column: 1/-1;
+    grid-row: 1;
+    width: min(68vw, 710px);
+    height: clamp(97px, 14vh, 138px);
+    margin: -7px auto -5px;
+  }
+  #intro {
+    grid-column: 1/-1;
+    grid-row: 2;
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.25;
+  }
+  #intro::first-line {
+    font-size: 1.15em;
+  }
+  #kart-select {
+    grid-column: 1/-1;
+    grid-row: 3;
+    min-height: 0;
+    min-width: 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1.22fr) minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr) auto;
+    gap: 8px 12px;
+  }
+  #kart-select h3 {
+    display: none;
+  }
+  #kart-preview {
+    grid-column: 1;
+    grid-row: 1/3;
+    height: 100%;
+    min-height: 0;
+    width: 100%;
+    margin: 0;
+    border-radius: 12px;
+  }
+  #kart-options {
+    grid-column: 2;
+    grid-row: 1;
+    display: grid;
+    min-height: 0;
+    min-width: 0;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: repeat(3, minmax(0, 1fr));
+    margin: 0;
+    gap: 7px;
+  }
+  .kart-choice {
+    min-width: 0;
+    min-height: 0;
+    padding: 5px;
+    gap: 5px;
+    font-size: clamp(11px, 0.95vw, 14px);
+  }
+  .kart-choice .kart-icon {
+    width: 55px;
+    height: 52px;
+    flex: none;
+  }
+  #kart-details {
+    grid-column: 2;
+    grid-row: 2;
+    min-height: 0;
+    min-width: 0;
+    margin: 0;
+    padding: 8px 12px;
+    overflow: hidden;
+    font-size: 12px;
+  }
+  #kart-details strong {
+    font-size: 19px;
+  }
+  #kart-details p {
+    margin: 3px 0 5px;
+    font-size: 11px;
+  }
+  .kart-stats {
+    gap: 2px 10px;
+  }
+  .stat-line {
+    grid-template-columns: 70px minmax(28px, 1fr) 13px;
+    gap: 4px;
+    font-size: 10px;
+  }
+  .stat-line meter {
+    height: 9px;
+  }
+  #kart-load-status {
+    grid-column: 1;
+    grid-row: 2;
+    align-self: end;
+    justify-self: center;
+    z-index: 4;
+  }
+  #race-settings {
+    grid-column: 1;
+    grid-row: 4;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin: 0;
+  }
+  #race-settings > span {
+    display: inline;
+    margin: 0;
+    font-size: 13px;
+  }
+  #race-settings > span::before,
+  #race-settings > span::after {
+    display: none;
+  }
+  .difficulty-buttons button {
+    min-height: 37px;
+    padding: 7px 14px;
+    font-size: 13px;
+  }
+  #start.primary {
+    grid-column: 2;
+    grid-row: 4;
+    align-self: stretch;
+    height: 57px;
+    min-height: 57px;
+    width: 100%;
+    margin: 0;
+    font-size: 22px;
+  }
+  #control-help {
+    display: none;
+  }
+}
+@media (max-width: 600px) and (orientation: portrait) {
+  #panel {
+    width: 96vw;
+    padding: 9px 10px 12px;
+  }
+  #panel h1#brand-title {
+    height: clamp(69px, 18vw, 96px);
+    width: 100%;
+    margin: 0 auto -3px;
+  }
+  #panel::before {
+    opacity: 0.35;
+    background-size:
+      38px 40px,
+      32px 34px,
+      36px 37px,
+      44px 47px;
+  }
+  #kart-preview::before {
+    opacity: 0.38;
+    background-size:
+      36px 38px,
+      36px 38px,
+      100% 100%;
+  }
+}
+@media (orientation: landscape) and (max-height: 560px) and (max-width: 1100px) {
+  #panel h1#brand-title {
+    grid-column: 1/-1;
+    height: clamp(49px, 13vh, 80px);
+    width: min(76vw, 530px);
+    margin: 0 auto;
+  }
+  #panel::before {
+    opacity: 0.37;
+    background-size:
+      33px 35px,
+      28px 30px,
+      33px 34px,
+      39px 41px;
+  }
+  #kart-preview::before {
+    opacity: 0.33;
+    background-size:
+      30px 32px,
+      30px 32px,
+      100% 100%;
+  }
+}
+@media (orientation: landscape) and (max-height: 330px) and (max-width: 1100px) {
+  #panel h1#brand-title {
+    height: clamp(34px, 11vh, 53px);
+    width: min(70vw, 420px);
+  }
+}
+#countdown {
+  position: absolute;
+  top: 30%;
+  width: 100%;
+  text-align: center;
+  font-size: clamp(90px, 22vw, 230px);
+  font-weight: 1000;
+  line-height: 1;
+  color: #ffe36b;
+  text-shadow:
+    0 6px 0 #b8560f,
+    0 10px 28px #002a35;
+  pointer-events: none;
+  z-index: 4;
+}
+/* Online: the idle warning and the finish cutoff's clock (main.ts raceNotice), glass like the dashboard. */
+#race-notice {
+  position: absolute;
+  top: 20%;
+  left: 50%;
+  transform: translateX(-50%);
+  max-width: 90%;
+  padding: 10px 22px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.04)) rgba(8, 22, 40, 0.62);
+  border: 1px solid rgba(160, 230, 255, 0.45);
+  box-shadow: 0 0 18px rgba(80, 200, 255, 0.25);
+  color: #eaf8ff;
+  font:
+    700 clamp(15px, 2.4vw, 22px) / 1.2 system-ui,
+    Arial,
+    sans-serif;
+  text-align: center;
+  white-space: nowrap;
+  pointer-events: none;
+  z-index: 4;
+}
+#race-notice.warn {
+  border-color: rgba(255, 196, 90, 0.75);
+  box-shadow: 0 0 20px rgba(255, 170, 60, 0.4);
+  color: #fff1d6;
+}
+#race-notice[hidden],
+body:not(.online-race) #race-notice {
+  display: none;
+}
+#countdown.pop {
+  animation: cdpop 0.9s ease-out both;
+}
+#countdown.go {
+  color: #6dffb2;
+  text-shadow:
+    0 6px 0 #0e7a4a,
+    0 10px 28px #002a35;
+  font-size: clamp(70px, 17vw, 180px);
+}
+@keyframes cdpop {
+  0% {
+    transform: scale(1.7);
+    opacity: 0;
+  }
+  18% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(0.92);
+    opacity: 1;
+  }
+}
+
+/* Phones (2026-11-24): a swipe that starts on a menu button or on the kart preview must scroll the menu card.
+   In-race buttons (touch pad, item slot, pause, look-behind) set touch-action:none themselves.
+   Sliders keep sideways drags for themselves and let up/down swipes scroll. */
+#menu #kart-preview canvas {
+  touch-action: pan-y;
+}
+.kslider {
+  touch-action: pan-y;
+}

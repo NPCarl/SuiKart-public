@@ -1,0 +1,91 @@
+{
+  "about": "The race-track songs, generated on 2026-11-23. `npm run music:pull` downloads the chosen take of each, cuts out the part that loops (no re-encoding) and installs it as public/audio/music/<name>.mp3. `use` is the take in play (1 = first). `cut` is the loop in seconds of the downloaded file: a whole number of bars, starting 12 ms before a bar line. The loop points the game uses are in src/audio/catalog.ts (MUSIC[name].loop) and must agree with `cut` (scripts/test-pull-music.mjs). See docs/AUDIO.md, 'Track songs'.",
+  "lead": 0.5,
+  "tail": 0.5,
+  "songs": {
+    "music-coral-city": {
+      "use": 1,
+      "takes": [
+        {
+          "note": "145 BPM. Bars 8 to 56 of 90: after the 8-bar intro, before the 4-bar breakdown at bar 60.",
+          "url": "https://cdn.creativeclaw.co/u/53c02e35/audio/12e05ec3-6023-4291-9426-1e9d6146f4cd.mp3",
+          "sha256": "5cdbbe277f1edf5a63b025eb5b976b8dca1141c1084b49fd84cbce8d59cf7413",
+          "bpm": 145,
+          "bars": 48,
+          "cut": [
+            13.3244,
+            92.7727
+          ],
+          "installedSha256": "8f3b2aaaf150e152df2cc4b58af3a98e17b49cd64391a162934df004e17f0634"
+        }
+      ]
+    },
+    "music-downpour-drift": {
+      "use": 2,
+      "takes": [
+        {
+          "note": "REJECTED by the owner: too poppy, not dark and gritty (the prompt said 'bright, not dark'). Kept for the record; no loop was cut.",
+          "url": "https://cdn.creativeclaw.co/u/53c02e35/audio/88de37fc-539c-4f89-90dc-102a56d71659.mp3"
+        },
+        {
+          "note": "Dark and gritty retake. 140 BPM. Bars 0 to 64 of 85.",
+          "url": "https://cdn.creativeclaw.co/u/53c02e35/audio/16d1e701-deb4-4dd7-aa2d-d3c648d3c5a8.mp3",
+          "sha256": "3897f4303e8835d85fad9dfe6e6dcd7ecf93c6cdd9a6cb384b5b2300e7be5cb0",
+          "bpm": 140,
+          "bars": 64,
+          "cut": [
+            0.078,
+            109.7923
+          ],
+          "installedSha256": "6a6a2a3660704c6fa0e081e3ba8661b71f399b3dd6fb9e8bedf701093777affc"
+        }
+      ]
+    },
+    "music-area-fifty-fun": {
+      "use": 1,
+      "takes": [
+        {
+          "note": "139.98 BPM. Bars 0 to 32 of 89: the song is the same 32 bars repeated. Its bass is short stabs with gaps (low end more than 20 dB down 36% of the time; the menu song is 20%).",
+          "url": "https://cdn.creativeclaw.co/u/53c02e35/audio/df2f25a3-828d-4273-916d-305932741c5f.mp3",
+          "sha256": "9db95ac64e40571aea5c0b6a23a8224d9832efad7be058acfec34671bec4028a",
+          "bpm": 139.98,
+          "bars": 32,
+          "cut": [
+            0.058,
+            54.923
+          ],
+          "installedSha256": "1dd1b27448253d9f2bf46b62a95a5c25658f7c8109c424dd7371b54f30b7fc73"
+        }
+      ]
+    },
+    "music-sno-fi-summit": {
+      "use": 2,
+      "takes": [
+        {
+          "note": "145 BPM. Bars 16 to 48 of 90: the two sections with steady bass. Bars 0-1 and 48-49 have no bass and bars 2-15 have it every other bar (the 'stomp').",
+          "url": "https://cdn.creativeclaw.co/u/53c02e35/audio/2e436fb3-dff6-4304-85f8-d16d5d81ed6e.mp3",
+          "sha256": "732ef629a0c7a54fcd2864b0ce82c6c67738e1fa354f9592066a7d27c0c73d5a",
+          "bpm": 145,
+          "bars": 32,
+          "cut": [
+            26.5658,
+            79.5313
+          ],
+          "installedSha256": "c4ce400a437f75e90fd5625edc88faee134b69c0d58fd757d67cd3c863e3297c"
+        },
+        {
+          "note": "2026-11-24, owner's pick of three lo-fi alternates ('lofi snowy mountain vibes with a nice bass and steady beats'): lo-fi house, 120.0 BPM, played at 128 BPM. Bars 4 to 36 of 72 (first bar line 0.080 s): bars 0-3 are an intro without bass, 36-44 a breakdown without bass; inside the loop the low end is more than 20 dB down 16% of the time (menu song 20%).",
+          "url": "https://cdn.creativeclaw.co/u/53c02e35/audio/76da62ed-5c24-4c4c-8b11-92caefa6c2d6.mp3",
+          "sha256": "9d44f574526c5beb5a7b5bdcd4540bcf187659fe628e39ef5660b0225fe6db0c",
+          "bpm": 120,
+          "bars": 32,
+          "cut": [
+            8.068,
+            72.068
+          ],
+          "installedSha256": "b1cdea8880272fa18bd02bc8a88a1dd216b573cde7d1bfae1984b083351dfd73"
+        }
+      ]
+    }
+  }
+}

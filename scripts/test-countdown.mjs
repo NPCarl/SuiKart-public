@@ -1,0 +1,12 @@
+import { COUNTDOWN_SECONDS, countdownDigit } from '../shared/sim/countdown.ts';
+import { DEFAULT_ROOM_CONFIG } from '../server/src/config.ts';
+import assert from 'node:assert/strict';
+assert.equal(COUNTDOWN_SECONDS, 5);
+assert.equal(DEFAULT_ROOM_CONFIG.countdownMs, 5000);
+assert.equal(countdownDigit(5), 5);
+assert.equal(countdownDigit(4.2), 5);
+assert.equal(countdownDigit(4), 4);
+assert.equal(countdownDigit(0.01), 1);
+assert.equal(countdownDigit(0), 0);
+assert.equal(countdownDigit(-1), 0);
+console.log('countdown ok');

@@ -1,0 +1,28 @@
+node_modules
+dist/
+.env
+.DS_Store
+.scratch/
+scratch/
+
+.wrangler/
+.wrangler-test.jsonc
+
+reg-review.html
+reg-try/
+reg-render*.log
+reg-speed.log
+nohup.out
+reg-check.txt
+reg-noises/
+reg-noises.html
+__pycache__/
+*.pyc
+reg-vox-*.log
+
+# Move build artifacts
+contracts/*/build/
+
+# Local wrangler dev vars (never commit)
+.dev.vars
+race-worker/.dev.vars

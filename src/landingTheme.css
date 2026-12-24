@@ -1,0 +1,229 @@
+/* Shared outer width prevents a horizontal jump between menu steps. */
+#menu #panel[data-screen] {
+  width: min(96vw, 1220px);
+  max-width: 100%;
+  box-sizing: border-box;
+}
+#menu #panel[data-screen='landing'] {
+  height: auto;
+  max-height: 100%;
+  overflow-y: auto;
+  padding: 16px 24px 20px;
+}
+#menu #panel #landing-screen .landing-brand {
+  margin: 0;
+  line-height: 0;
+}
+#menu #landing-screen .landing-hero {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  margin: 0 auto;
+  height: auto;
+  max-height: min(55dvh, max(100px, 100dvh - 370px));
+  object-fit: contain;
+  border: 1px solid #31cfff;
+  border-radius: 16px;
+  background: #020c1b;
+  box-shadow: 0 0 18px #008dff40;
+}
+#menu #landing-screen .landing-actions {
+  display: grid;
+  grid-template-columns: minmax(0, 400px);
+  justify-content: center;
+  margin: 12px auto 0;
+}
+#menu #landing-screen .landing-art-button {
+  display: block;
+  position: relative;
+  width: 100%;
+  height: auto;
+  min-height: 44px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 16px;
+  background: none;
+  box-shadow: none;
+  cursor: pointer;
+  line-height: 0;
+  transition:
+    filter 0.15s,
+    transform 0.15s;
+}
+#menu #landing-screen .landing-art-button img {
+  display: block;
+  width: 100%;
+  height: auto;
+  pointer-events: none;
+}
+#menu #landing-screen .landing-art-button:hover:not(:disabled) {
+  filter: brightness(1.12);
+  transform: translateY(-2px);
+}
+#menu #landing-screen .landing-art-button:active:not(:disabled) {
+  transform: translateY(1px);
+}
+#menu #landing-screen .landing-art-button:focus-visible {
+  outline: 3px solid #baf7ff;
+  outline-offset: 3px;
+}
+#menu #landing-screen .landing-art-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.65;
+}
+#menu #landing-screen #wallet-status {
+  font-size: 12px;
+  line-height: 1.4;
+  margin: 8px auto 0;
+  min-height: 17px;
+  max-width: 620px;
+}
+#menu #landing-screen .landing-play {
+  width: min(100%, 460px);
+  margin: 0 auto;
+}
+#menu #landing-screen #guest-signin {
+  display: inline-block;
+  margin: 2px auto 10px;
+  padding: 7px 16px;
+  border: 1px solid #31cfff;
+  border-radius: 999px;
+  background: #031a33cc;
+  color: #c9edff;
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  transition:
+    background 0.15s,
+    color 0.15s;
+}
+#menu #landing-screen #guest-signin:hover,
+#menu #landing-screen #guest-signin:focus-visible {
+  background: #0b3a66;
+  color: #fff;
+  outline: none;
+  box-shadow: 0 0 0 3px #baf7ff;
+}
+#menu #landing-screen #guest-signin[hidden] {
+  display: none;
+}
+#menu #landing-screen .landing-showcase-btn {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  margin: 8px auto 0;
+  padding: 8px 20px 9px;
+  border-radius: 999px;
+  border: 1.5px solid #63d8ff88;
+  background:
+    radial-gradient(120% 100% at 50% 0%, #1d6f9a66, transparent 65%), linear-gradient(180deg, #0c3350e6, #061b2ef0);
+  box-shadow:
+    0 0 0 2px #05162999,
+    0 6px 18px #0007,
+    inset 0 1px 0 #ffffff33;
+  color: #e6f6ff;
+  cursor: pointer;
+  transition:
+    transform 0.14s ease,
+    border-color 0.14s ease,
+    box-shadow 0.14s ease,
+    filter 0.14s ease;
+}
+#menu #landing-screen .landing-showcase-btn strong {
+  font:
+    italic 900 13px/1.1 'SuiKart Display',
+    system-ui,
+    sans-serif;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #ffdc62;
+  text-shadow: 0 1px 0 #4d2800;
+}
+#menu #landing-screen .landing-showcase-btn span {
+  font-size: 11px;
+  line-height: 1.15;
+  letter-spacing: 0.03em;
+  color: #bfe9ff;
+}
+#menu #landing-screen .landing-showcase-btn:hover,
+#menu #landing-screen .landing-showcase-btn:focus-visible {
+  transform: translateY(-1.5px);
+  border-color: #ffdc62cc;
+  filter: brightness(1.08);
+  outline: none;
+  box-shadow:
+    0 0 0 2px #05162999,
+    0 0 16px #ffd23f44,
+    0 8px 20px #0008;
+}
+#menu #landing-screen .landing-showcase-btn:active {
+  transform: translateY(0.5px);
+}
+@media (orientation: portrait) and (max-width: 650px) {
+  #menu #panel[data-screen] {
+    width: min(97vw, 590px);
+  }
+  #menu #panel[data-screen='landing'] {
+    padding: 10px 10px 14px;
+  }
+  #menu #landing-screen .landing-actions {
+    grid-template-columns: minmax(0, 380px);
+    margin-top: 8px;
+  }
+  #menu #landing-screen .landing-play {
+    width: min(100%, 380px);
+  }
+}
+@media (orientation: landscape) and (max-width: 1100px) and (max-height: 560px) {
+  #menu #panel[data-screen] {
+    width: 100%;
+  }
+  #menu #panel[data-screen='landing'] {
+    height: 100%;
+    overflow-y: auto;
+    padding: 8px 14px;
+  }
+  #menu #landing-screen .landing-actions {
+    grid-template-columns: minmax(0, 320px);
+    margin-top: 4px;
+  }
+  #menu #landing-screen .landing-play {
+    max-width: 320px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #menu #landing-screen .landing-art-button {
+    transition: none;
+  }
+}
+/* Short screens (laptops at 720p, phones sideways): keep PLAY on screen without scrolling. */
+@media (min-width: 651px) and (max-height: 820px) {
+  #menu #landing-screen .landing-actions {
+    grid-template-columns: minmax(0, 340px);
+    margin-top: 8px;
+  }
+  #menu #landing-screen .landing-play {
+    width: min(100%, 340px);
+  }
+}
+@media (orientation: landscape) and (max-width: 1100px) and (max-height: 560px) {
+  #menu #landing-screen .landing-actions {
+    grid-template-columns: minmax(0, 250px);
+  }
+  #menu #landing-screen .landing-play {
+    max-width: 250px;
+  }
+}
+@media (max-width: 650px) and (orientation: portrait) {
+  #menu #landing-screen .landing-hero {
+    max-height: 44dvh;
+  }
+}
+@media (max-height: 560px) and (orientation: landscape) {
+  #menu #landing-screen .landing-hero {
+    max-height: max(90px, 100dvh - 260px);
+  }
+}
