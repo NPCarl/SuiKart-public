@@ -4,8 +4,9 @@
 //   node --experimental-strip-types scripts/test-signin.mjs
 import { Ed25519Keypair } from '@mysten/sui/keypairs/ed25519';
 import { Secp256k1Keypair } from '@mysten/sui/keypairs/secp256k1';
+import { parseClientMessage } from '../shared/net/protocol.ts';
 import { checkSignin } from '../shared/net/signin.ts';
-import { getZkLoginSignature } from '@mysten/sui/zklogin';
+import { getZkLoginSignature, toZkLoginPublicIdentifier } from '@mysten/sui/zklogin';
 
 const failures = [];
 const check = (ok, what) => {
@@ -40,26 +41,35 @@ for (const junk of ['', 'not base64 !!', 'AAAA'])
 // client, and a client that fails must surface as 'unavailable', never as a bad signature.
 const eph = new Ed25519Keypair();
 const ephSig = await eph.signPersonalMessage(msg);
+// Decimal proof coordinates are much longer than the single-digit dummy inputs used in unit tests.
+const coord = '1'.repeat(76);
 const zkSig = getZkLoginSignature({
   inputs: {
     proofPoints: {
-      a: ['0', '0'],
+      a: [coord, coord, '1'],
       b: [
-        ['0', '0'],
-        ['0', '0'],
+        [coord, coord],
+        [coord, coord],
+        ['1', '0'],
       ],
-      c: ['0', '0'],
+      c: [coord, coord, '1'],
     },
     issBase64Details: {
       value: btoa('"iss":"https://accounts.google.com",').replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''),
       indexMod4: 0,
     },
-    headerBase64: '',
-    addressSeed: '0',
+    headerBase64: btoa(JSON.stringify({ alg: 'RS256', kid: 'a'.repeat(40), typ: 'JWT' })),
+    addressSeed: coord,
   },
   maxEpoch: 999,
   userSignature: Uint8Array.from(atob(ephSig.signature), (c) => c.charCodeAt(0)).slice(1),
 });
+const frame = (signature) => JSON.stringify({ t: 'auth', address: a.toSuiAddress(), signature });
+check(frame(zkSig).length > 1024, 'fixture covers a large Google sign-in frame');
+check(parseClientMessage(frame(zkSig))?.signature === zkSig, 'the lobby parser preserves the entire proof');
+check(!parseClientMessage(frame('A'.repeat(2736))), 'oversized signatures are rejected');
+check(!parseClientMessage(frame('!'.repeat(1400))), 'invalid base64 is rejected');
+check(!parseClientMessage(' '.repeat(1024) + '{"t":"lobbies"}'), 'ordinary messages keep the original cap');
 r = await checkSignin(msg, zkSig, a.toSuiAddress());
 check(!r.ok && r.code === 'bad_signature', 'a zkLogin proof without a client is refused');
 const downClient = {
@@ -74,5 +84,11 @@ check(!r.ok && r.code === 'unavailable', 'a zkLogin proof with a failing client 
 const okClient = { core: { verifyZkLoginSignature: async () => ({ success: true, errors: [] }) } };
 r = await checkSignin(msg, zkSig, a.toSuiAddress(), okClient);
 check(!r.ok && r.code === 'wrong_account' && !!r.signer, 'a zkLogin proof for another address is "wrong_account"');
+
+const googleAddress = toZkLoginPublicIdentifier(BigInt(coord), 'https://accounts.google.com', {
+  legacyAddress: false,
+}).toSuiAddress();
+r = await checkSignin(msg, zkSig, googleAddress, okClient);
+check(r.ok, 'a matching Google address is accepted when the verifier confirms the proof');
 
 if (failures.length) process.exit(1);

@@ -12,8 +12,11 @@ import type { Difficulty } from '../sim/ai.ts';
 import type { TrackDef } from '../sim/track.ts';
 
 export const PROTOCOL_VERSION = 1;
-/** Hard cap on any client frame (bytes). Inputs are ~60 bytes. */
+/** Ordinary client frame limit. Inputs are ~60 bytes. */
 export const MAX_CLIENT_MESSAGE_BYTES = 1024;
+// The Sui SDK serializes up to 2048 proof bytes plus the scheme byte, then base64 encodes them.
+const MAX_SIGNATURE_CHARS = 4 * Math.ceil(2049 / 3);
+export const MAX_AUTH_FRAME = MAX_SIGNATURE_CHARS + 128;
 export const MAX_SEQ = 2 ** 31 - 1;
 
 // ------------------------------------------------------------ client -> server
@@ -354,7 +357,7 @@ function onlyKeys(o: Record<string, unknown>, allowed: readonly string[]): boole
  * wrong type, unknown/extra keys, out-of-range numbers, oversized strings.
  */
 export function parseClientMessage(raw: string): ClientMsg | null {
-  if (raw.length > MAX_CLIENT_MESSAGE_BYTES) return null;
+  if (raw.length > MAX_AUTH_FRAME) return null;
   let o: unknown;
   try {
     o = JSON.parse(raw);
@@ -363,6 +366,7 @@ export function parseClientMessage(raw: string): ClientMsg | null {
   }
   if (o === null || typeof o !== 'object' || Array.isArray(o)) return null;
   const m = o as Record<string, unknown>;
+  if (raw.length > MAX_CLIENT_MESSAGE_BYTES && m.t !== 'auth') return null;
   switch (m.t) {
     case 'i':
       if (!onlyKeys(m, ['t', 's', 'c', 'st', 'b'])) return null;
@@ -377,7 +381,7 @@ export function parseClientMessage(raw: string): ClientMsg | null {
       return { t: 'hello', v: m.v };
     case 'auth':
       if (!onlyKeys(m, ['t', 'address', 'signature'])) return null;
-      if (!isSuiAddress(m.address) || !isStr(m.signature, 700) || !B64.test(m.signature)) return null;
+      if (!isSuiAddress(m.address) || !isStr(m.signature, MAX_SIGNATURE_CHARS) || !B64.test(m.signature)) return null;
       return { t: 'auth', address: m.address, signature: m.signature };
     case 'resume':
       if (!onlyKeys(m, ['t', 'token']) || typeof m.token !== 'string' || !TOKEN.test(m.token)) return null;
@@ -443,7 +447,7 @@ const SEAT_KEYS = [
   'dev',
 ] as const;
 /** The optional fields `join` and `create` share: kart, items on/off, a display name, the card and the seat info. */
-function seatFieldsOk(m: Record<string, unknown>): boolean {
+export function seatFieldsOk(m: Record<string, unknown>): boolean {
   if (m.kart !== undefined && !(isStr(m.kart, 16) && /^[a-z]+$/.test(m.kart))) return false;
   if (m.items !== undefined && typeof m.items !== 'boolean') return false;
   if (m.name !== undefined && !isStr(m.name, MAX_NAME_CHARS)) return false;

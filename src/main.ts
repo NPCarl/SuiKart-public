@@ -1323,6 +1323,14 @@ function cpuGrid(kart: number): GridRacer | null {
   for (let j = 1; j < kart; j++) if (!humans.has(j)) n++;
   return gridRacer(n);
 }
+function hasGamepad(): boolean {
+  try {
+    return Array.from(navigator.getGamepads?.() ?? []).some(Boolean);
+  } catch {
+    // Browsers can deny gamepad access. Optional device information must not block a seat.
+    return false;
+  }
+}
 /** The kind of device, as the server's Test Checklist counts it: a touch screen is a phone or a tablet by its size. */
 function deviceKind(): 'computer' | 'phone' | 'tablet' {
   if (!matchMedia('(pointer:coarse)').matches) return 'computer';
@@ -4100,7 +4108,7 @@ const online = createOnlineMenu({
           }
         : {}),
       // For the server's Test Checklist: a gamepad plugged in, and the kind of device (an iPad looks like a Mac to the server).
-      pad: [...(navigator.getGamepads?.() ?? [])].some((g) => !!g),
+      pad: hasGamepad(),
       dev: deviceKind(),
     };
   },
@@ -4650,7 +4658,7 @@ function soloSnapshot(): SoloSnapshot | null {
     stuck: lapLog.stuck,
     hits: raceStats.hits,
     quality,
-    pad: [...(navigator.getGamepads?.() ?? [])].some((g) => !!g),
+    pad: hasGamepad(),
     touch: matchMedia('(pointer:coarse)').matches,
     build: import.meta.env.MODE,
   };

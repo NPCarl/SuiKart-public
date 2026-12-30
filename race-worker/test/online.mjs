@@ -119,7 +119,8 @@ function bot(name, kp = new Ed25519Keypair(), token) {
   bots.push(b);
   return b;
 }
-const seat = (b) => ({ kart: 'shell', name: b.name });
+// An obsolete profile field should not cost either the host or a joining player their seat.
+const seat = (b) => ({ kart: 'shell', name: b.name, head: 'invalid head', pic: 'gen' });
 /** The list, fresh from the directory. */
 async function list(b) {
   b.client.lobbies = null;

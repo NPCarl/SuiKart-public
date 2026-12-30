@@ -56,6 +56,7 @@ const EASE_KEEP = 0.88,
 const RIVAL_AHEAD_MAX = 12;
 import {
   PROTOCOL_VERSION,
+  seatFieldsOk,
   inputsToBits,
   raceFromSnapshot,
   unpackEvents,
@@ -379,7 +380,7 @@ export class NetClient {
     this.send({ t: 'ping', c: Math.round(this.opts.now()) });
   }
   private sendJoin() {
-    const seat = {
+    const seat: SeatOptions = {
       ...(this.opts.kart ? { kart: this.opts.kart } : {}),
       ...(this.opts.items === undefined ? {} : { items: this.opts.items }),
       ...(this.opts.name ? { name: this.opts.name } : {}),
@@ -395,6 +396,12 @@ export class NetClient {
       ...(this.opts.pad === undefined ? {} : { pad: this.opts.pad }),
       ...(this.opts.dev ? { dev: this.opts.dev } : {}),
     };
+    // A stale cosmetic id must not invalidate the entire create/join request. Keep every valid field.
+    if (!seatFieldsOk(seat)) {
+      for (const key of Object.keys(seat) as (keyof SeatOptions)[]) {
+        if (!seatFieldsOk({ [key]: seat[key] })) delete seat[key];
+      }
+    }
     // A game is created once: from then on this client is in it (see the `lobby` message below).
     if (this.opts.create) {
       const track = this.opts.create;

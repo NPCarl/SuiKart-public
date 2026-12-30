@@ -22,7 +22,13 @@ import { DurableObject } from 'cloudflare:workers';
 import { checkSignin } from '../../shared/net/signin.ts';
 import { SuiGraphQLClient } from '@mysten/sui/graphql';
 import type { ClientWithCoreApi } from '@mysten/sui/client';
-import { parseClientMessage, type ServerMsg, type ClientMsg, type LobbySummary } from '../../shared/net/protocol.ts';
+import {
+  MAX_AUTH_FRAME,
+  parseClientMessage,
+  type ServerMsg,
+  type ClientMsg,
+  type LobbySummary,
+} from '../../shared/net/protocol.ts';
 import { getTrack, canonicalTrackId } from '../../shared/net/trackRegistry.ts';
 import { challengeText } from '../../server/src/auth.ts';
 import { KeyedLimiter, TokenBucket } from '../../server/src/rateLimit.ts';
@@ -270,7 +276,10 @@ export class LobbyDirectoryDO extends DurableObject<Env> {
       this.violation(ws, 'binary');
       return;
     }
-    if (data.length > DEFAULT_NET_CONFIG.maxMessageBytes) {
+    if (
+      data.length > DEFAULT_NET_CONFIG.maxMessageBytes &&
+      (data.length > MAX_AUTH_FRAME || !this.att(ws)?.challenge)
+    ) {
       this.violation(ws, 'too_large');
       return;
     }
@@ -491,7 +500,7 @@ export class LobbyDirectoryDO extends DurableObject<Env> {
     } catch {
       return { ok: false, code: 'bad_address' };
     }
-    // Key-based wallets only: checked locally (shared/net/signin.ts).
+    // Key-based wallets verify locally. Google proofs require the configured Sui client.
     const r = await checkSignin(
       new TextEncoder().encode(challengeText(this.authDomain, ch.nonce, ch.exp)),
       signature,

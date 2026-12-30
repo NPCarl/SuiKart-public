@@ -105,6 +105,7 @@ const JOIN_ERRORS: Record<string, string> = {
   lobby_full: 'That game just filled up.',
   race_started: 'That race already started.',
   lobby_unavailable: 'That game is no longer open.',
+  seat_timeout: 'The race room did not confirm your seat. Please try again.',
   room_closed: 'That game is no longer open.',
   too_many_games: 'The server has as many games open as it allows. Join one instead.',
   bad_track: 'The server does not have that track.',
@@ -379,10 +380,10 @@ export function createOnlineMenu(h: OnlineHooks) {
     const extra = h.allowTestWallet ? [await testWallet()] : [];
     const render = () => {
       if (screen !== 'wallet') return;
-      const list = [...wallets, ...extra];
+      const list = [...(known?.name === 'Google' ? [known] : []), ...wallets, ...extra];
       show(`${ktitle('Multiplayer', 'online-title')}
     <p class="sub">Race real people and CPUs.<br>
-    Sign in with your Sui wallet. It only signs a message: no transaction, no gas.</p>
+    ${known?.name === 'Google' ? 'Reconnect with Google or choose a Sui wallet.' : 'Sign in with your Sui wallet.'} No transaction or gas needed.</p>
     ${
       list.length
         ? list
@@ -487,6 +488,8 @@ export function createOnlineMenu(h: OnlineHooks) {
                     ? 'auth_expired'
                     : 'other';
         signinFailed(why);
+        if (c.lastError === 'auth_unavailable')
+          throw new SignInError('The race server could not verify Google sign-in. Try again in a moment.');
         throw new SignInError(SIGNIN_MESSAGES[why] ?? 'Sign-in was refused (' + (c.lastError ?? 'no reason') + ').');
       }
       token = c.sessionToken ?? undefined;
@@ -680,11 +683,22 @@ export function createOnlineMenu(h: OnlineHooks) {
     c.onStart = (s) => void begin(s);
     c.onLobbies = undefined;
     screen = 'waiting';
+    // Readiness belongs to a room, even when the last room used this same track.
+    if (preload) preload.told = false;
+    const seatDeadline = performance.now() + 20_000;
     preloadFor(track);
     let note = '';
     every(250, () => {
       if (screen !== 'waiting' || lost(c)) return;
       tellReady();
+      if (!c.lobby && !c.lastError && performance.now() >= seatDeadline) {
+        // Discard this socket so a delayed 'created' cannot enter a room after the timeout.
+        c.onStart = null;
+        c.disconnect();
+        client = null;
+        void walletScreen(JOIN_ERRORS.seat_timeout);
+        return;
+      }
       if (c.lastError) {
         const e = c.lastError;
         c.lastError = null;
